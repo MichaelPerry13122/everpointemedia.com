@@ -42,8 +42,17 @@
   .t-foot a{color:var(--muted)}
   @media(max-width:900px){
     .t-grid,.t-cards,.t-steps,.t-vs{grid-template-columns:1fr}
-    .t-hero{padding:28px 0}
+    .t-hero{padding:24px 0}
     .container{padding:0 16px}
+    .t-grid{display:flex;flex-direction:column;gap:20px}
+    .t-left{display:contents}
+    .t-left .lead{order:1;margin:0}
+    .t-left .badge,.t-left h1{order:0}
+    .t-form{order:2}
+    .t-ticks{order:3;margin:0}
+    .t-hero .lead{font-size:17px}
+    .brand{font-size:15px}
+    .site-header .btn{white-space:nowrap}
   }
 </style>
 <!-- Meta pixel: Everpointe Contractor Funnel -->
@@ -64,7 +73,7 @@ fbq('init','30033682989554706');fbq('track','PageView');
 <main>
 <section class="t-hero">
   <div class="container t-grid">
-    <div>
+    <div class="t-left">
       <span class="badge">For Epoxy &amp; Garage Floor Companies</span>
       <h1 class="mt-2">We'll Run Your Ads <span>Free for 30 Days.</span> You Decide If We Stay.</h1>
       <p class="lead">We build and run Facebook ads for your town, text every lead back in seconds and follow up until they book. If you aren't happy by day 30, you walk away and owe us nothing.</p>
