@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>You're Booked | Everpointe Media</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a0e1a">
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+  .b-wrap{max-width:760px;margin:0 auto;padding:56px 16px 72px}
+  .b-check{width:64px;height:64px;border-radius:50%;background:rgba(16,185,129,.15);color:var(--success);display:grid;place-items:center;font-size:32px;font-weight:800;margin-bottom:20px}
+  .b-wrap h1{font-size:clamp(30px,4.4vw,46px)}
+  .b-list{counter-reset:s;list-style:none;padding:0;margin:28px 0}
+  .b-list li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 18px 64px;position:relative;margin-bottom:12px;color:#cfd5e3}
+  .b-list li:before{content:counter(s);position:absolute;left:18px;top:16px;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;display:grid;place-items:center}
+  .b-list b{color:#fff}
+  .b-video{margin:28px 0}
+  .b-video iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:var(--radius)}
+  .b-foot{border-top:1px solid var(--line);padding:28px 16px;font-size:13px;color:var(--muted);text-align:center}
+  .b-foot a{color:var(--muted)}
+</style>
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','30033682989554706');fbq('track','PageView');/* Schedule is sent server-side by the GHL "CAPI - Agency Demo Booked" workflow; don't double-fire it here */
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav">
+    <span class="brand"><img src="assets/logo.png" alt="Everpointe Media" class="brand-mark-img"> Everpointe Media</span>
+  </div>
+</header>
+<main class="b-wrap">
+  <div class="b-check">✓</div>
+  <h1>You're booked. Here's how to get the most out of the call.</h1>
+  <p class="lead">You'll get a text confirming your time. Reply to it if anything changes and we'll move it.</p>
+  <div class="b-video" id="bVideo" hidden></div>
+  <ol class="b-list">
+    <li><b>Have a rough number for your average job.</b> We use it to work out what a booked estimate is worth to you and whether your area makes sense.</li>
+    <li><b>Know roughly how many more jobs a month your crew can take.</b> We size the ad spend to your real capacity, not a made-up number.</li>
+    <li><b>Be somewhere you can talk for 20 minutes.</b> We'll check if your area is open, show you real ads and leads from partners like you, and lay out the 30-day trial.</li>
+  </ol>
+  <p class="muted">No pressure on the call. If it isn't a fit, we'll tell you straight.</p>
+</main>
+<footer class="b-foot">© 2026 Perry Holding Group LLC, DBA Everpointe Media · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></footer>
+<script>
+  // Set VIDEO_URL to a Loom/YouTube embed URL once Michael records the 60-second pre-call video.
+  var VIDEO_URL = "";
+  if (VIDEO_URL) { var v = document.getElementById('bVideo'); v.innerHTML = '<iframe src="' + VIDEO_URL + '" allowfullscreen title="Before our call"></iframe>'; v.hidden = false; }
+</script>
+</body>
+</html>
