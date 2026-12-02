@@ -1,0 +1,7 @@
+.git
+.git/**
+.assetsignore
+worker.js
+wrangler.jsonc
+*.md
+.DS_Store
