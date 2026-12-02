@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your Lead Dashboard Tour | Everpointe Media</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a0e1a">
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+  .t-wrap{max-width:960px;margin:0 auto;padding:48px 16px 72px}
+  .t-wrap h1{font-size:clamp(28px,4.2vw,44px)}
+  .t-video{margin:24px 0 20px;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:#000}
+  .t-video video{display:block;width:100%;height:auto;aspect-ratio:1392/704}
+  .t-ch{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 32px;padding:0;list-style:none}
+  .t-ch button{background:var(--surface);border:1px solid var(--line);color:#cfd5e3;border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
+  .t-ch button:hover,.t-ch button.on{border-color:var(--accent);color:#fff}
+  .t-ch b{color:var(--muted);font-weight:600;margin-right:6px}
+  .t-list{list-style:none;padding:0;margin:0 0 28px}
+  .t-list li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin-bottom:10px;color:#cfd5e3}
+  .t-list b{color:#fff}
+  .t-foot{border-top:1px solid var(--line);padding:28px 16px;font-size:13px;color:var(--muted);text-align:center}
+  .t-foot a{color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav">
+    <span class="brand"><img src="assets/logo.png" alt="Everpointe Media" class="brand-mark-img"> Everpointe Media</span>
+  </div>
+</header>
+<main class="t-wrap">
+  <h1>Your lead dashboard, in 3 minutes</h1>
+  <p class="lead">A quick tour of where your leads show up, how to hear your calls, and how to move a job from new lead to closed.</p>
+  <div class="t-video">
+    <video id="tour" controls playsinline preload="metadata" poster="assets/ghl-tour-poster.jpg">
+      <source src="assets/ghl-tour.mp4" type="video/mp4">
+    </video>
+  </div>
+  <ul class="t-ch" id="chapters">
+    <li><button data-t="0"><b>0:00</b>Your lead pipeline</button></li>
+    <li><button data-t="34"><b>0:34</b>Dashboard</button></li>
+    <li><button data-t="45"><b>0:45</b>Conversations + call recordings</button></li>
+    <li><button data-t="71"><b>1:11</b>Calendar</button></li>
+    <li><button data-t="90"><b>1:30</b>Working your leads</button></li>
+    <li><button data-t="157"><b>2:37</b>Opening a lead</button></li>
+  </ul>
+  <ul class="t-list">
+    <li><b>Every lead lands in your pipeline.</b> Calls, form fills and Facebook leads all show up here, and you also get a text the moment one comes in.</li>
+    <li><b>Move each lead as it progresses.</b> Contacted, estimate booked, closed. It keeps you organized and shows us which leads turn into jobs.</li>
+    <li><b>Questions?</b> Text us anytime. We'll walk you through anything on a quick call.</li>
+  </ul>
+</main>
+<footer class="t-foot">© 2026 Perry Holding Group LLC, DBA Everpointe Media · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></footer>
+<script>
+  (function(){
+    var v = document.getElementById('tour'), btns = document.querySelectorAll('#chapters button');
+    btns.forEach(function(b){ b.addEventListener('click', function(){ v.currentTime = +b.dataset.t; v.play(); }); });
+    v.addEventListener('timeupdate', function(){
+      var cur = null; btns.forEach(function(b){ if (v.currentTime >= +b.dataset.t) cur = b; });
+      btns.forEach(function(b){ b.classList.toggle('on', b === cur); });
+    });
+  })();
+</script>
+</body>
+</html>
