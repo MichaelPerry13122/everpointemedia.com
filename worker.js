@@ -47,7 +47,7 @@ async function lead(req, env) {
   const lines = Object.keys(LABELS).filter((k) => d[k]).map((k) => `${LABELS[k]}: ${clean(d[k])}`);
   const src = ['utm_source', 'utm_campaign', 'utm_content', 'fbclid'].filter((k) => d[k]).map((k) => `${k}=${clean(d[k])}`).join(' ');
   await ghl(env, `/contacts/${id}/notes`, { body:
-    `/trial survey → ${path === 'ppl' ? 'PPL path (pay per lead)' : 'Retainer path (30-day trial)'}\n${lines.join('\n')}` +
+    `/trial survey → ${path === 'ppl' ? 'PPL path (pay per result)' : 'Retainer path (30-day trial)'}\n${lines.join('\n')}` +
     `\nSMS consent: ${d.sms_consent ? 'yes' : 'no'} at ${new Date().toISOString()} from ${req.headers.get('CF-Connecting-IP') || '?'}` +
     (src ? `\nSource: ${src}` : '') });
   // tag last: "agency-survey" is the Survey Lead workflow trigger
