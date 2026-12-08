@@ -1,7 +1,66 @@
-// Runs only for /assets/*.mp4 (see run_worker_first in wrangler.jsonc).
+// Runs only for /assets/*.mp4 and /api/* (see run_worker_first in wrangler.jsonc).
+// /api/lead: the in-page survey on /trial posts here; we upsert the contact into GHL (Everpointe Media sub-account).
 // Static assets ignore Range requests, and iPhone Safari won't play video without 206 responses.
+const GHL = 'https://services.leadconnectorhq.com';
+const LOC = 'iR5Vtp0kMTBD8iOhv401';
+// survey key -> GHL custom field id (existing "Agency Quiz" fields, so the values match the radio options)
+const FIELDS = {
+  room_for_more_jobs: 'NbD3GuXUoJBCytgthn0T', where_jobs_come_from: 'D6Wurrlcuog6Rshw5W9s',
+  monthly_ad_spend: 'fBtavZQnwSC9VmQGoUMf', monthly_revenue: 'WyoXadfpUCWVDLRLyck6',
+  trial_retainer_fit: 'x1xvpgoW61v2c2J60Mjv', business_name: 'kxUO5gewnY0poedhDRXW',
+  city_state: 'kAXlPvJaGS3AGk5ubMNO', niche: 'iQ6TGOSzjrQqAqAWTW8L',
+};
+const LABELS = {
+  room_for_more_jobs: 'Room for more jobs', where_jobs_come_from: 'Where jobs come from',
+  monthly_ad_spend: 'Monthly ad spend', monthly_revenue: 'Monthly revenue', trial_retainer_fit: 'Budget fit',
+  business_name: 'Business', city_state: 'City, State', niche: 'Niche',
+};
+const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'Content-Type': 'application/json' } });
+
+async function ghl(env, path, body) {
+  const r = await fetch(GHL + path, {
+    method: 'POST',
+    headers: { Authorization: 'Bearer ' + env.GHL_TOKEN, Version: '2021-07-28', 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+  const t = await r.text();
+  if (!r.ok) throw new Error(path + ' ' + r.status + ' ' + t.slice(0, 300));
+  return t ? JSON.parse(t) : {};
+}
+
+async function lead(req, env) {
+  if (req.method !== 'POST') return json({ error: 'POST only' }, 405);
+  let d; try { d = await req.json(); } catch { return json({ error: 'bad json' }, 400); }
+  if (d.website) return json({ ok: true }); // honeypot
+  const clean = (v) => String(v ?? '').trim().slice(0, 200);
+  const first = clean(d.first_name), last = clean(d.last_name), email = clean(d.email).toLowerCase();
+  const phone = clean(d.phone).replace(/[^\d+]/g, '');
+  if (!first || !/^\S+@\S+\.\S+$/.test(email) || phone.replace(/\D/g, '').length < 10) return json({ error: 'missing contact info' }, 400);
+  const path = d.path === 'ppl' ? 'ppl' : 'retainer';
+  const customFields = Object.entries(FIELDS).filter(([k]) => d[k]).map(([k, id]) => ({ id, field_value: clean(d[k]) }));
+  const up = await ghl(env, '/contacts/upsert', {
+    locationId: LOC, firstName: first, lastName: last, email, phone,
+    companyName: clean(d.business_name), source: 'everpointemedia.com/trial', customFields,
+  });
+  const id = up.contact?.id;
+  if (!id) throw new Error('no contact id: ' + JSON.stringify(up).slice(0, 200));
+  const lines = Object.keys(LABELS).filter((k) => d[k]).map((k) => `${LABELS[k]}: ${clean(d[k])}`);
+  const src = ['utm_source', 'utm_campaign', 'utm_content', 'fbclid'].filter((k) => d[k]).map((k) => `${k}=${clean(d[k])}`).join(' ');
+  await ghl(env, `/contacts/${id}/notes`, { body:
+    `/trial survey → ${path === 'ppl' ? 'PPL path (pay per lead)' : 'Retainer path (30-day trial)'}\n${lines.join('\n')}` +
+    `\nSMS consent: ${d.sms_consent ? 'yes' : 'no'} at ${new Date().toISOString()} from ${req.headers.get('CF-Connecting-IP') || '?'}` +
+    (src ? `\nSource: ${src}` : '') });
+  // tag last: "agency-survey" is the Survey Lead workflow trigger
+  await ghl(env, `/contacts/${id}/tags`, { tags: ['trial-funnel', 'path-' + path, 'agency-survey'] });
+  return json({ ok: true, path });
+}
+
 export default {
   async fetch(req, env) {
+    if (new URL(req.url).pathname === '/api/lead') {
+      try { return await lead(req, env); }
+      catch (e) { console.error(e.stack || String(e)); return json({ error: 'server' }, 502); }
+    }
     const asset = await env.ASSETS.fetch(new Request(req.url));
     if (asset.status !== 200) return asset;
     const buf = await asset.arrayBuffer();

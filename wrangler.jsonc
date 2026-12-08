@@ -9,7 +9,7 @@
   "assets": {
     "directory": ".",
     "binding": "ASSETS",
-    "run_worker_first": ["/assets/*.mp4"]
+    "run_worker_first": ["/assets/*.mp4", "/api/*"]
   },
   "compatibility_flags": [
     "nodejs_compat"
