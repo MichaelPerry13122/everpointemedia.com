@@ -17,7 +17,6 @@
 - [Results](https://everpointemedia.com/results.html): case studies, tracking and a projected-return calculator
 - [How It Works](https://everpointemedia.com/services.html): service stack, getting started, qualified-lead and replacement rules
 - [About](https://everpointemedia.com/about.html): story and founder
-- [Contact](https://everpointemedia.com/contact.html): territory check via chat, with TCPA-compliant SMS opt-in
 - [AI briefing](https://everpointemedia.com/ai.html): structured machine-readable summary for LLMs and AI search
 
 ## Services

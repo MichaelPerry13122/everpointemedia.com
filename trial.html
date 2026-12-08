@@ -175,12 +175,12 @@ fbq('init','30033682989554706');fbq('track','PageView');
     <p class="micro"><b>One epoxy company per area.</b> Takes about 60 seconds.</p>
   </div>
   <div class="proofcard">
-    <div class="who">Real partner result · Albany, OR epoxy</div>
-    <div class="big">$28K</div>
-    <div class="lbl">in closed jobs in 5 weeks</div>
+    <div class="who">Real partner result · Memphis, TN</div>
+    <div class="big">$44K</div>
+    <div class="lbl">in closed jobs</div>
     <div class="minis">
-      <div><b>22</b><span>estimates given on our leads</span></div>
-      <div><b>8</b><span>jobs won, about $3,500 each</span></div>
+      <div><b>$2K</b><span>in ad spend</span></div>
+      <div><b style="color:var(--green)">22x</b><span>return on ad spend</span></div>
     </div>
     <div class="note">Results from individual partners. Not typical or guaranteed.</div>
   </div>
@@ -194,9 +194,9 @@ fbq('init','30033682989554706');fbq('track','PageView');
   <span class="eyebrow">Real partner results</span>
   <h2>What this looks like <em class="hl">in the field</em></h2>
   <div class="cards">
+    <div class="card"><div class="who">Permanent lighting · Memphis, TN</div><b class="n">$44K closed</b><p>From $2K in ad spend, a 22x return. Sold out his pre-holiday install slots.</p></div>
     <div class="card"><div class="who">Epoxy floors · Albany, OR</div><b class="n">$28K closed</b><p>Gave estimates on 22 of our leads and won 8 jobs in 5 weeks, at about $3,500 a job.</p></div>
     <div class="card"><div class="who">Garage coatings · Tyler, TX</div><b class="n">53 leads in 6 days</b><p>Under $1,000 in ad spend ($18.50 per lead). Booked an average of 5 estimates a day.</p></div>
-    <div class="card"><div class="who">Permanent lighting · Memphis, TN</div><b class="n">$37K closed</b><p>From $1.5K in ad spend. Sold out his pre-holiday install slots.</p></div>
   </div>
 </div></section>
 
@@ -245,7 +245,7 @@ fbq('init','30033682989554706');fbq('track','PageView');
   <details><summary>What does the trial cost me?</summary><p>Nothing to us for 30 days. The 30-day trial is our founding offer for the first 10 epoxy companies that start in 2027. You fund the ads directly with Meta on your own card. We'll size the budget to your area and your crew's capacity on the call.</p></details>
   <details><summary>What happens after 30 days?</summary><p>If you're happy, we keep going on a month-to-month plan with 30 days' notice to cancel. We'll walk you through the exact monthly number on the call, before anything starts.</p></details>
   <details><summary>I'm not running ads yet. Can I still work with you?</summary><p>Yes. If you'd rather not run your own ad account yet, we have a pay-per-lead option where we run the ads and you only pay for the homeowner leads we send. The quick questions route you to the right one.</p></details>
-  <details><summary>Who is this for?</summary><p>Established epoxy, flake and garage floor companies with a crew that can take on more jobs. If you're booked solid for months, this isn't for you yet.</p></details>
+  <details><summary>Who is this for?</summary><p>Established epoxy, flake and garage floor companies with a crew that can take on more jobs. Already booked out? We can fill the pipeline while you add a crew.</p></details>
   <details><summary>Why only one company per area?</summary><p>If we ran ads for two coating companies in the same town, we'd be bidding against ourselves. One partner per area keeps every lead yours.</p></details>
   <details><summary>Do I have to do anything?</summary><p>Send us job photos, approve the ads and answer your phone. We handle the ads, the follow-up texts and the reporting.</p></details>
 </div></section>
@@ -287,7 +287,7 @@ fbq('init','30033682989554706');fbq('track','PageView');
   var STEPS = [
     {k:'room_for_more_jobs', q:'Do you have room on your schedule for more jobs right now?', o:[
       ['Yes, I want more jobs'], ['Yes, things are slow and I need work'],
-      ["No, I'm booked out", "No, I'm booked out for months"], ['Not right now, just looking']]},
+      ["No, I'm booked out", "I'm booked out, but want to grow"], ['Not right now, just looking']]},
     {k:'where_jobs_come_from', q:'Where do most of your jobs come from right now?', o:[
       ['Referrals and word of mouth'], ['Angi, HomeAdvisor or Thumbtack'], ['Ads or my website'], ['Not much is coming in right now']]},
     {k:'monthly_ad_spend', q:'How much do you spend on ads per month right now?', o:[
@@ -305,7 +305,7 @@ fbq('init','30033682989554706');fbq('track','PageView');
       ['first_name','First name','text','given-name'], ['last_name','Last name','text','family-name'],
       ['phone','Mobile phone','tel','tel'], ['email','Email','email','email']], last:true}
   ];
-  var DQ = {"No, I'm booked out":1, 'Not right now, just looking':1};
+  var DQ = {'Not right now, just looking':1}; // booked-out owners still go through: they may want us to run it or hire another crew
   var data = {niche: NICHE}, i = 0, hist = [];
   var qz = document.getElementById('qz'), box = document.getElementById('qzStep'), bar = document.getElementById('qzBar');
   var u = new URLSearchParams(location.search);
@@ -376,7 +376,7 @@ fbq('init','30033682989554706');fbq('track','PageView');
   }
   function soft(){
     bar.style.width='100%'; document.getElementById('qzBack').style.visibility='hidden';
-    box.innerHTML = '<div class="qz-step done"><div class="ic" style="background:rgba(91,140,255,.14);color:var(--accent2)">👍</div><h2>Sounds like you\'re set for now.</h2><p class="help">We\'ll be here when you need more work. One '+NICHE_WORD+' company per area, so check back before your slow season.</p><button class="btn btn-ghost" id="qzDone">Back to the page</button></div>';
+    box.innerHTML = '<div class="qz-step done"><div class="ic" style="background:rgba(91,140,255,.14);color:var(--accent2)">👍</div><h2>No problem. Check back when you\'re ready to get started.</h2><p class="help">We only take one '+NICHE_WORD+' company per area, so the sooner you check, the better the odds yours is still open.</p><button class="btn btn-ghost" id="qzDone">Back to the page</button></div>';
     document.getElementById('qzDone').onclick = close;
   }
   document.getElementById('qzBack').onclick = function(){ if(hist.length){ i = hist.pop(); render(); } };
