@@ -288,22 +288,23 @@ fbq('init','30033682989554706');fbq('track','PageView');
       ["No, I'm booked out", "I'm booked out, but want to grow"], ['Not right now, just looking']]},
     {k:'where_jobs_come_from', q:'Where do most of your jobs come from right now?', o:[
       ['Referrals and word of mouth'], ['Angi, HomeAdvisor or Thumbtack'], ['Ads or my website'], ['Not much is coming in right now']]},
-    {k:'monthly_ad_spend', q:'How much do you spend on ads per month right now?', o:[
-      ['Not running ads yet', "I'm not running ads yet"], ['Under $1,000'], ['$1,000-$3,000', '$1,000 – $3,000'],
-      ['$3,000-$5,000', '$3,000 – $5,000'], ['$5,000-$10,000', '$5,000 – $10,000'], ['$10,000+']]},
+    {k:'monthly_ad_spend', q:'How much do you spend on ads per month, or would you be willing to spend?', o:[
+      ['Under $1,000'], ['$1,000-$3,000', '$1,000 – $3,000'],
+      ['$3,000-$5,000', '$3,000 – $5,000'], ['$5,000-$10,000', '$5,000 – $10,000'], ['$10,000+'], ['Not in the budget', "Nothing right now, it's not in the budget"]]},
     {k:'monthly_revenue', q:'Roughly what does your business do per month?', o:[
       ['Under $30k'], ['$30k-$75k', '$30k – $75k'], ['$75k-$150k', '$75k – $150k'], ['$150k-$300k', '$150k – $300k'], ['$300k+']]},
-    {k:'trial_retainer_fit', skip:function(){return data.monthly_ad_spend==='Not running ads yet';}, q:'Last one about budget. Does this fit?',
-      help:'The 30-day trial runs ads from your own Facebook ad account, at least $30 a day paid straight to Meta. After 30 days, if it\'s working, our management is $1,200–$2,000 a month.', o:[
+    {k:'trial_retainer_fit', q:'Last one about budget. Does this fit?',
+      help:'The 30-day trial runs ads from your own Facebook ad account, at least $30 a day paid straight to Meta. After 30 days, if it\'s working, our management is $1,200–$2,000 a month. Rather not fund the ads? We can run them on our side and you only pay per result.', o:[
       ['Yes, if it works that fits'], ['Maybe, depends on the results'],
-      ["No, that's outside my budget", "Not right now. I'd rather start smaller"]]},
+      ["I'd rather only pay per result", "I'd rather not fund ads, just pay per result"],
+      ["No, that's outside my budget", "Not right now, that's outside my budget"]]},
     {k:'biz', q:'Which business is this for?', help:'We only work with one '+NICHE_WORD+' company per area.', fields:[
       ['business_name','Business name','text','organization'], ['city_state','City and state','text','address-level2']]},
     {k:'contact', q:'Where should we send your area check?', help:'You\'ll pick a call time on the next screen.', fields:[
       ['first_name','First name','text','given-name'], ['last_name','Last name','text','family-name'],
       ['phone','Mobile phone','tel','tel'], ['email','Email','email','email']], last:true}
   ];
-  var DQ = {'Not right now, just looking':1}; // booked-out owners still go through: they may want us to run it or hire another crew
+  var DQ = {'Not right now, just looking':1, 'Not in the budget':1, "No, that's outside my budget":1}; // booked-out owners still go through: they may want us to run it or hire another crew
   var data = {niche: NICHE}, i = 0, hist = [];
   var qz = document.getElementById('qz'), box = document.getElementById('qzStep'), bar = document.getElementById('qzBar');
   var u = new URLSearchParams(location.search);
@@ -312,7 +313,7 @@ fbq('init','30033682989554706');fbq('track','PageView');
   function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   function open(){ qz.classList.add('on'); document.body.style.overflow='hidden'; if(!hist.length) render(); if(!data._opened){data._opened=1; fbq('trackCustom','SurveyStart');} }
   function close(){ qz.classList.remove('on'); document.body.style.overflow=''; }
-  function path(){ return (data.monthly_ad_spend==='Not running ads yet' || data.trial_retainer_fit==="No, that's outside my budget") ? 'ppl' : 'retainer'; }
+  function path(){ return data.trial_retainer_fit==="I'd rather only pay per result" ? 'ppl' : 'retainer'; }
 
   function render(){
     var s = STEPS[i]; bar.style.width = (i/STEPS.length*100)+'%';
@@ -367,7 +368,7 @@ fbq('init','30033682989554706');fbq('track','PageView');
       setTimeout(function(){ location.href = calUrl('retainer'); }, 1600);
     } else {
       box.innerHTML = '<div class="qz-step done"><div class="ic">✓</div><h2>'+city+' looks open. Here\'s the better fit for you.</h2>'+
-        '<p class="help">In the 30-day trial, we work inside your ad account and you fund the ads. Since you aren\'t already running ads for us to manage, our pay-per-result program fits better:</p>'+
+        '<p class="help">Since you\'d rather not fund the ads yourself, our pay-per-result program fits better:</p>'+
         '<ul><li>We run the ads. No ad account or ad budget needed from you</li><li>You only pay for results</li><li>Bad ones get replaced</li><li>Still one '+NICHE_WORD+' company per area</li></ul>'+
         '<a class="btn" href="'+esc(calUrl('ppl'))+'">Pick a time to talk →</a><p class="help" style="margin-top:14px">Can\'t find a time? No problem, we\'ll call you shortly.</p></div>';
     }
