@@ -294,7 +294,7 @@ fbq('init','30033682989554706');fbq('track','PageView');
     {k:'monthly_revenue', q:'Roughly what does your business do per month?', o:[
       ['Under $30k'], ['$30k-$75k', '$30k – $75k'], ['$75k-$150k', '$75k – $150k'], ['$150k-$300k', '$150k – $300k'], ['$300k+']]},
     {k:'trial_retainer_fit', q:'Last one about budget. Does this fit?',
-      help:'The 30-day trial runs ads from your own Facebook ad account, at least $30 a day paid straight to Meta. After 30 days, if it\'s working, our management is $1,200–$2,000 a month. Rather not fund the ads? We can run them on our side and you only pay per result.', o:[
+      help:'The 30-day trial runs ads from your own Facebook ad account, at least $30 a day paid straight to Meta. After 30 days, if it\'s working, our management is $1,200–$2,000 a month. Rather not fund the ads? We can run them on our side and you only pay per result. That option has no 30-day trial, since we carry the ad spend and the risk.', o:[
       ['Yes, if it works that fits'], ['Maybe, depends on the results'],
       ["I'd rather only pay per result", "I'd rather not fund ads, just pay per result"],
       ["No, that's outside my budget", "Not right now, that's outside my budget"]]},
@@ -369,7 +369,7 @@ fbq('init','30033682989554706');fbq('track','PageView');
     } else {
       box.innerHTML = '<div class="qz-step done"><div class="ic">✓</div><h2>'+city+' looks open. Here\'s the better fit for you.</h2>'+
         '<p class="help">Since you\'d rather not fund the ads yourself, our pay-per-result program fits better:</p>'+
-        '<ul><li>We run the ads. No ad account or ad budget needed from you</li><li>You only pay for results</li><li>Bad ones get replaced</li><li>Still one '+NICHE_WORD+' company per area</li></ul>'+
+        '<ul><li>We run the ads. No ad account or ad budget needed from you</li><li>You only pay for results. No 30-day trial on this one, since we carry the ad spend and the risk</li><li>Bad ones get replaced</li><li>Still one '+NICHE_WORD+' company per area</li></ul>'+
         '<a class="btn" href="'+esc(calUrl('ppl'))+'">Pick a time to talk →</a><p class="help" style="margin-top:14px">Can\'t find a time? No problem, we\'ll call you shortly.</p></div>';
     }
   }
