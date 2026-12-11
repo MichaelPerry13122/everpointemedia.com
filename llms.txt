@@ -1,6 +1,6 @@
 # Everpointe Media
 
-> Pay-per-lead generation agency for painting, epoxy, concrete and spray foam contractors. We run the ads, funnels and call tracking, and deliver exclusive, qualified homeowner leads to one contractor per service area. Contractors pay per qualified lead; no retainer, no contract.
+> Pay-per-result marketing agency for epoxy, concrete, artificial turf and patio cover contractors. We run the ads, funnels and call tracking, and deliver exclusive, qualified homeowner leads to one contractor per service area. Contractors pay per qualified lead; no retainer, no contract.
 
 ## Identity
 - Brand: Everpointe Media
@@ -12,11 +12,11 @@
 - Founded: 2025
 
 ## Core pages
-- [Home](https://everpointemedia.com/): pay-per-lead offer, proof, how billing works, FAQ
-- [Results](https://everpointemedia.com/results.html): case studies, tracking and a projected-return calculator
-- [How It Works](https://everpointemedia.com/services.html): service stack, getting started, qualified-lead and replacement rules
-- [About](https://everpointemedia.com/about.html): story and founder
-- [AI briefing](https://everpointemedia.com/ai.html): structured machine-readable summary for LLMs and AI search
+- [Home](https://everpointemedia.com/): pay-per-result offer, proof, how billing works, FAQ
+- [Results](https://everpointemedia.com/results): case studies, tracking and a projected-return calculator
+- [How It Works](https://everpointemedia.com/services): service stack, getting started, qualified-lead and replacement rules
+- [About](https://everpointemedia.com/about): story and founder
+- [AI briefing](https://everpointemedia.com/ai): structured machine-readable summary for LLMs and AI search
 
 ## Services
 - Landing pages and lead forms per trade and service area
@@ -25,7 +25,7 @@
 - Instant lead delivery, CRM pipeline and weekly itemized billing
 
 ## Verticals served
-Concrete (patios, driveways, stamped), epoxy and floor coatings, spray foam insulation, painting (interior, exterior, cabinets). U.S. home-service contractors, single-owner and multi-location.
+Epoxy and floor coatings, concrete (patios, driveways, stamped), artificial turf, patio covers. U.S. home-service contractors, single-owner and multi-location.
 
 ## Differentiators
 - Pay per qualified lead; no retainer or contract
@@ -34,8 +34,8 @@ Concrete (patios, driveways, stamped), epoxy and floor coatings, spray foam insu
 - Every lead tracked and itemized
 
 ## Policies
-- [Privacy Policy](https://everpointemedia.com/privacy.html)
-- [Terms & Conditions](https://everpointemedia.com/terms.html)
+- [Privacy Policy](https://everpointemedia.com/privacy)
+- [Terms & Conditions](https://everpointemedia.com/terms)
 - SMS opt-in is express, never sold/shared, STOP at any time
 
 ## Crawler permissions
