@@ -147,6 +147,28 @@ footer a{color:#8590a8}
   .two{grid-template-columns:1fr}
   .proofcard .big{font-size:68px}
 }
+
+/* 12-15 rewrite: plainer, less template */
+.hero:before{display:none}
+.btn{background:#3f6fe8;box-shadow:none}
+.btn:hover{background:#3563d6;transform:none}
+.final{background:none;border-top:1px solid var(--line)}
+.hero h1{font-size:clamp(34px,5vw,56px)}
+.callout{display:block;font-size:15px;font-weight:700;color:var(--gold)}
+.hero-img{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+.hero-img img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.badge{position:absolute;left:14px;right:14px;bottom:14px;background:rgba(7,9,15,.9);border:1px solid #2a3348;border-radius:14px;padding:12px 16px}
+.badge b{display:block;font-size:30px;line-height:1.15;color:var(--green);font-weight:800}
+.badge span{font-size:14px;color:#c3cbdc}
+.badge small{display:block;font-size:11px;color:#6d7891;margin-top:4px}
+.narrow{max-width:760px;margin:0 auto}
+.narrow h2{margin-bottom:22px}
+.narrow p{color:#c3cbdc;font-size:18px;margin-top:14px}
+.pain{border-left:3px solid #ff6b6b;background:var(--card);padding:16px 20px;border-radius:0 12px 12px 0;margin-bottom:12px;font-size:17px;color:#dfe4ee}
+.narrow p.turn{color:#fff;font-weight:600;font-size:19px;margin-top:26px}
+.offer{background:var(--card);border:1px solid #2e4a8a;border-radius:22px;padding:34px}
+@media(max-width:700px){.badge b{font-size:21px}.badge{padding:9px 12px;left:10px;right:10px;bottom:10px}.badge span{font-size:13px}}
+.offer .tag{display:inline-block;font-size:14px;font-weight:700;color:var(--gold);margin-bottom:10px}
 </style>
 <!-- Meta pixel: Everpointe Contractor Funnel -->
 <script>
@@ -164,94 +186,82 @@ fbq('init','30033682989554706');fbq('track','PageView');
 <main>
 <section class="hero"><div class="wrap">
   <div>
-    <span class="pill"><i></i>For epoxy &amp; garage floor companies</span>
-    <h1>We run your ads <em class="hl">30 days</em> before you pay us a dime.</h1>
-    <p class="sub">We build and run Facebook ads for your town, text every lead back in seconds and follow up until they book. If you aren't happy by day 30, you walk away and owe us nothing.</p>
+    <span class="callout">Epoxy &amp; garage floor company owners:</span>
+    <h1>We fill your calendar for 30 days before you pay us a dime.</h1>
+    <p class="sub">We run Facebook ads in your town, chase down every homeowner and get estimates on your calendar. Not happy by day 30? Walk away. You owe us nothing.</p>
     <div class="cta-row">
       <div class="cta-col">
-        <button class="btn" data-open>See if my area's open <span aria-hidden="true">→</span></button>
-        <p class="micro"><b>One epoxy company per area.</b> Takes about 60 seconds.</p>
+        <button class="btn" data-open>Check if my area's open <span aria-hidden="true">→</span></button>
+        <p class="micro"><b>One epoxy company per area.</b> 60-second check, then pick a time to talk.</p>
       </div>
-      <a class="btn btn-ghost" href="#results">See results</a>
     </div>
   </div>
-  <div class="proofcard">
-    <div class="who">Real partner result · Epoxy floors · Albany, OR</div>
-    <div class="big">$28K</div>
-    <div class="lbl">in closed jobs</div>
-    <div class="minis">
-      <div><b style="color:var(--green)">8</b><span>jobs won from our leads</span></div>
-      <div><b>5 weeks</b><span>from launch</span></div>
-    </div>
-    <div class="note">Results from individual partners. Not typical or guaranteed.</div>
+  <div class="hero-img">
+    <img src="assets/trial/garage-flake.jpg" alt="Finished flake garage floor" width="1200" height="900" fetchpriority="high">
+    <div class="badge"><b>$41K in closed jobs</b><span>13 jobs from 38 leads · epoxy company in Albany, OR</span><small>Real partner result. Not typical or guaranteed.</small></div>
   </div>
 </div></section>
 
-<div class="found"><div class="wrap">
-  <span>First 10 epoxy companies to start in 2027</span><span>No setup fee, no contract</span><span>You only fund the ads, paid straight to Meta</span>
-</div></div>
-
-<section class="s" id="results"><div class="wrap">
-  <span class="eyebrow">Real partner results</span>
-  <div class="cards">
-    <div class="card"><div class="who">Epoxy floors · Albany, OR</div><b class="n">$28K closed</b><p>Gave estimates on 22 of our leads and won 8 jobs in 5 weeks, at about $3,500 a job.</p></div>
-    <div class="card"><div class="who">Garage coatings · Tyler, TX</div><b class="n">53 leads in 6 days</b><p>Under $1,000 in ad spend ($18.50 per lead). Booked an average of 5 estimates a day.</p></div>
-    <div class="card"><div class="who">Permanent lighting · Memphis, TN</div><b class="n">$44K closed</b><p>From $2K in ad spend, a 22x return. Sold out his pre-holiday install slots.</p></div>
-  </div>
+<section class="s"><div class="wrap narrow">
+  <h2>Sound familiar?</h2>
+  <div class="pain">You paid an agency $1,500 last month and your phone barely rang.</div>
+  <div class="pain">Angi sold the same homeowner to you and four other guys, and now it's a race to the bottom on price.</div>
+  <div class="pain">Referrals carried you all summer. Now the schedule has holes in it and you don't know where next month's jobs come from.</div>
+  <div class="pain">You tried boosting posts yourself. You got likes, not jobs.</div>
+  <p class="turn">That's not a "you" problem. Nobody's running ads built for your trade, in your town, and chasing those homeowners down until they book. That's all we do.</p>
 </div></section>
 
 <section class="s" style="padding-top:0"><div class="wrap">
-  <span class="eyebrow">How the trial works</span>
+  <h2 style="margin-bottom:22px">What changes when we take over</h2>
   <div class="steps">
-    <div class="step"><h3>20-minute call</h3><p>We look at your area, your average job and what a booked estimate is worth to you. If your area is taken, we tell you on the spot.</p></div>
-    <div class="step"><h3>We launch in about a week</h3><p>We build the ads and the follow-up from your own page and photos. You approve everything before it goes live.</p></div>
-    <div class="step"><h3>30 days, then you decide</h3><p>You see every lead, call and booked estimate. Keep going month to month, or walk away and owe us nothing.</p></div>
+    <div class="step"><h3>Homeowners asking you for a price</h3><p>People in your area who want a floor done, not tire-kickers three states away or a list someone else already called.</p></div>
+    <div class="step"><h3>Nobody slips through</h3><p>Every one gets hit back fast and followed up until they book, before your competitor even sees their phone.</p></div>
+    <div class="step"><h3>Your town stays yours</h3><p>We work with one epoxy company per area. We'll never send your homeowners to the guy down the road.</p></div>
   </div>
 </div></section>
 
-<section class="s" style="padding-top:0"><div class="wrap">
-  <span class="eyebrow">Why this is different</span>
-  <div class="vs">
-    <div class="them"><h3>Lead apps and the usual agency</h3><ul>
-      <li>The same homeowner sold to 3 to 5 contractors</li>
-      <li>Setup fees and 6-month contracts before you see a job</li>
-      <li>Reports full of "impressions" and no booked estimates</li>
-      <li>Leads sit for hours before anyone calls them</li></ul></div>
-    <div class="us"><h3>Everpointe</h3><ul>
-      <li>Exclusive leads, one epoxy company per area</li>
-      <li>30 days before you pay us a dime, then month to month</li>
-      <li>Every lead, call and booked estimate in one report</li>
-      <li>Every lead texted back in seconds and followed up until they book</li></ul></div>
+<section class="s" style="padding-top:0"><div class="wrap narrow"><div class="offer">
+  <span class="tag">Founding offer</span>
+  <h2 style="font-size:clamp(26px,3.6vw,36px);margin-bottom:0">Every agency says they're different. We'd rather prove it.</h2>
+  <p>You fund the ads straight to Meta. We do everything else for 30 days before you pay us a dime. If your calendar isn't filling up, you walk away. If it is, we keep going month to month.</p>
+  <p>The first 10 epoxy companies to start in 2027 get the 30 days. No setup fee, no long-term contract.</p>
+</div></div></section>
+
+<section class="s" id="results" style="padding-top:0"><div class="wrap">
+  <h2 style="margin-bottom:22px">What it looks like when it works</h2>
+  <div class="cards">
+    <div class="card"><div class="who">Epoxy floors · Albany, OR</div><b class="n">$41K closed</b><p>13 jobs from 38 leads. About 1 in 3 homeowners we sent him turned into a paid floor.</p></div>
+    <div class="card"><div class="who">Garage coatings · Tyler, TX</div><b class="n">53 leads in 6 days</b><p>Averaged 5 booked estimates a day in his first week.</p></div>
+    <div class="card"><div class="who">Permanent lighting · Memphis, TN</div><b class="n">$44K closed</b><p>A 22x return on his ad spend. Sold out his pre-holiday install slots.</p></div>
   </div>
+  <p class="muted" style="font-size:13px;margin-top:14px">Real results from individual partners. Not typical or guaranteed.</p>
 </div></section>
 
 <section class="s" style="padding-top:0"><div class="wrap">
   <div class="me">
     <img src="assets/trial/michael.jpg" alt="Michael Perry">
     <div>
-      <span class="eyebrow">It's Mike</span>
-      <h2 style="font-size:clamp(26px,3.4vw,36px)">You'll talk to me, not a sales rep.</h2>
-      <p>I run Everpointe. On the call I'll pull up your area, show you real ads and leads from partners like you, and tell you straight whether it's a fit. If it isn't, I'll say so.</p>
+      <h2 style="font-size:clamp(26px,3.4vw,36px)">You'll talk to me, not a sales guy.</h2>
+      <p>I'm Mike, I run Everpointe. On a 20-minute call I'll pull up your town, show you the ads that are booking jobs right now, and tell you straight if it's a fit. If it's not, I'll tell you that too.</p>
       <div class="sig">– Michael Perry</div>
     </div>
   </div>
 </div></section>
 
 <section class="s" style="padding-top:0"><div class="wrap faq">
-  <span class="eyebrow">FAQ</span>
   <h2 style="margin-bottom:16px">Questions owners ask</h2>
-  <details><summary>What does the trial cost me?</summary><p>Nothing to us for 30 days. The 30-day trial is our founding offer for the first 10 epoxy companies that start in 2027. You fund the ads directly with Meta on your own card. We'll size the budget to your area and your crew's capacity on the call.</p></details>
-  <details><summary>What happens after 30 days?</summary><p>If you're happy, we keep going on a month-to-month plan with 30 days' notice to cancel. We'll walk you through the exact monthly number on the call, before anything starts.</p></details>
-  <details><summary>I'm not running ads yet. Can I still work with you?</summary><p>Yes. If you'd rather not run your own ad account yet, we have a pay-per-result option where we run the ads and you only pay for results. The quick questions route you to the right one.</p></details>
+  <details><summary>What does the trial cost me?</summary><p>Nothing to us for 30 days. You fund the ads directly with Meta on your own card, and we'll size the budget to your area and your crew on the call.</p></details>
+  <details><summary>What happens after 30 days?</summary><p>If you're happy, we keep going month to month with 30 days' notice to cancel. You'll know the exact monthly number on the call, before anything starts.</p></details>
+  <details><summary>I'm not running ads yet. Can I still work with you?</summary><p>Yes. We also have a pay-per-result option where we run the ads and you only pay for results. The quick questions route you to the right one.</p></details>
   <details><summary>Who is this for?</summary><p>Established epoxy, flake and garage floor companies with a crew that can take on more jobs. Already booked out? We can fill the pipeline while you add a crew.</p></details>
-  <details><summary>Why only one company per area?</summary><p>If we ran ads for two coating companies in the same town, we'd be bidding against ourselves. One partner per area keeps every lead yours.</p></details>
-  <details><summary>Do I have to do anything?</summary><p>Send us job photos, approve the ads and answer your phone. We handle the ads, the follow-up texts and the reporting.</p></details>
+  <details><summary>Why only one company per area?</summary><p>If we ran ads for two coating companies in the same town, we'd be bidding against ourselves. One partner per area keeps every homeowner yours.</p></details>
+  <details><summary>Do I have to do anything?</summary><p>Send us job photos, approve the ads and answer your phone. We handle the rest.</p></details>
 </div></section>
 
 <section class="final"><div class="wrap">
-  <h2>Is your area <em class="hl">still open?</em></h2>
-  <p>One epoxy company per area, and the founding offer ends at 10. Check yours in about 60 seconds.</p>
-  <button class="btn" data-open>See if my area's open <span aria-hidden="true">→</span></button>
+  <h2>Is your area still open?</h2>
+  <p>One epoxy company per area, and the 30 days end at 10 companies. Takes 60 seconds to check.</p>
+  <button class="btn" data-open>Check if my area's open <span aria-hidden="true">→</span></button>
 </div></section>
 </main>
 
@@ -260,7 +270,7 @@ fbq('init','30033682989554706');fbq('track','PageView');
   Results shown are from individual partners and are not typical or guaranteed. Your results depend on your market, pricing, ad spend and how fast you follow up. This site is not part of or endorsed by Facebook or Meta.
 </div></footer>
 
-<div class="stick" id="stick"><button class="btn" data-open>See if my area's open →</button></div>
+<div class="stick" id="stick"><button class="btn" data-open>Check if my area's open →</button></div>
 
 <!-- in-page survey -->
 <div class="qz" id="qz" role="dialog" aria-modal="true" aria-label="Check your area">

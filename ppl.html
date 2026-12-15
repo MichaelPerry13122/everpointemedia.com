@@ -147,6 +147,28 @@ footer a{color:#8590a8}
   .two{grid-template-columns:1fr}
   .proofcard .big{font-size:68px}
 }
+
+/* 12-15 rewrite: plainer, less template */
+.hero:before{display:none}
+.btn{background:#3f6fe8;box-shadow:none}
+.btn:hover{background:#3563d6;transform:none}
+.final{background:none;border-top:1px solid var(--line)}
+.hero h1{font-size:clamp(34px,5vw,56px)}
+.callout{display:block;font-size:15px;font-weight:700;color:var(--gold)}
+.hero-img{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+.hero-img img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.badge{position:absolute;left:14px;right:14px;bottom:14px;background:rgba(7,9,15,.9);border:1px solid #2a3348;border-radius:14px;padding:12px 16px}
+.badge b{display:block;font-size:30px;line-height:1.15;color:var(--green);font-weight:800}
+.badge span{font-size:14px;color:#c3cbdc}
+.badge small{display:block;font-size:11px;color:#6d7891;margin-top:4px}
+.narrow{max-width:760px;margin:0 auto}
+.narrow h2{margin-bottom:22px}
+.narrow p{color:#c3cbdc;font-size:18px;margin-top:14px}
+.pain{border-left:3px solid #ff6b6b;background:var(--card);padding:16px 20px;border-radius:0 12px 12px 0;margin-bottom:12px;font-size:17px;color:#dfe4ee}
+.narrow p.turn{color:#fff;font-weight:600;font-size:19px;margin-top:26px}
+.offer{background:var(--card);border:1px solid #2e4a8a;border-radius:22px;padding:34px}
+@media(max-width:700px){.badge b{font-size:21px}.badge{padding:9px 12px;left:10px;right:10px;bottom:10px}.badge span{font-size:13px}}
+.offer .tag{display:inline-block;font-size:14px;font-weight:700;color:var(--gold);margin-bottom:10px}
 </style>
 <!-- Meta pixel: Everpointe Contractor Funnel -->
 <script>
@@ -164,94 +186,81 @@ fbq('init','30033682989554706');fbq('track','PageView');
 <main>
 <section class="hero"><div class="wrap">
   <div>
-    <span class="pill"><i></i>For epoxy &amp; garage floor companies</span>
-    <h1>Stop paying retainers. <em class="hl">Pay per result.</em></h1>
-    <p class="sub">We run the ads on our dime, text every homeowner back in seconds and follow up until they book. You don't pay a monthly fee or fund an ad budget. You pay for results, and that's it.</p>
+    <span class="callout">Epoxy &amp; garage floor company owners:</span>
+    <h1>Book more garage floor jobs. Only pay for the results we send you.</h1>
+    <p class="sub">No retainer and no ad budget. We put up the ad money and do the work. You pay when real homeowners in your area ask you for an estimate.</p>
     <div class="cta-row">
       <div class="cta-col">
-        <button class="btn" data-open>See if my area's open <span aria-hidden="true">→</span></button>
-        <p class="micro"><b>One epoxy company per area.</b> Takes about 60 seconds.</p>
+        <button class="btn" data-open>Check if my area's open <span aria-hidden="true">→</span></button>
+        <p class="micro"><b>One epoxy company per area.</b> 60-second check, then pick a time to talk.</p>
       </div>
-      <a class="btn btn-ghost" href="#results">See results</a>
     </div>
   </div>
-  <div class="proofcard">
-    <div class="who">Real partner result · Epoxy floors · Albany, OR</div>
-    <div class="big">$28K</div>
-    <div class="lbl">in closed jobs</div>
-    <div class="minis">
-      <div><b style="color:var(--green)">8</b><span>jobs won from our leads</span></div>
-      <div><b>5 weeks</b><span>from launch</span></div>
-    </div>
-    <div class="note">Results from individual partners. Not typical or guaranteed.</div>
+  <div class="hero-img">
+    <img src="assets/trial/garage-flake.jpg" alt="Finished flake garage floor" width="1200" height="900" fetchpriority="high">
+    <div class="badge"><b>$41K in closed jobs</b><span>13 jobs from 38 leads · epoxy company in Albany, OR</span><small>Real partner result. Not typical or guaranteed.</small></div>
   </div>
 </div></section>
 
-<div class="found"><div class="wrap">
-  <span>No retainer, no monthly fee</span><span>No ad budget, we carry the ad spend</span><span>No long-term contract</span>
-</div></div>
-
-<section class="s" id="results"><div class="wrap">
-  <span class="eyebrow">Real partner results</span>
-  <div class="cards">
-    <div class="card"><div class="who">Epoxy floors · Albany, OR</div><b class="n">$28K closed</b><p>Gave estimates on 22 of our leads and won 8 jobs in 5 weeks, at about $3,500 a job.</p></div>
-    <div class="card"><div class="who">Garage coatings · Tyler, TX</div><b class="n">53 leads in 6 days</b><p>Under $1,000 in ad spend ($18.50 per lead). Booked an average of 5 estimates a day.</p></div>
-    <div class="card"><div class="who">Permanent lighting · Memphis, TN</div><b class="n">$44K closed</b><p>From $2K in ad spend, a 22x return. Sold out his pre-holiday install slots.</p></div>
-  </div>
+<section class="s"><div class="wrap narrow">
+  <h2>Sound familiar?</h2>
+  <div class="pain">You paid an agency $1,500 last month and your phone barely rang.</div>
+  <div class="pain">Angi sold the same homeowner to you and four other guys, and now it's a race to the bottom on price.</div>
+  <div class="pain">Referrals carried you all summer. Now the schedule has holes in it and you don't know where next month's jobs come from.</div>
+  <div class="pain">You tried boosting posts yourself. You got likes, not jobs.</div>
+  <p class="turn">That's not a "you" problem. Nobody's running ads built for your trade, in your town, and chasing those homeowners down until they book. That's all we do.</p>
 </div></section>
 
 <section class="s" style="padding-top:0"><div class="wrap">
-  <span class="eyebrow">How pay-per-result works</span>
+  <h2 style="margin-bottom:22px">What changes when we take over</h2>
   <div class="steps">
-    <div class="step"><h3>20-minute call</h3><p>We look at your area, your average job and what a result is worth to you. If your area is taken, we tell you on the spot.</p></div>
-    <div class="step"><h3>Start small</h3><p>You start with a small starter pack so you can see the quality before you commit to more. We build the ads from your photos and launch in about a week.</p></div>
-    <div class="step"><h3>Pay as results come in</h3><p>After the starter pack you're billed weekly for the results you got. Want more? We turn it up. Need a break? We turn it down.</p></div>
+    <div class="step"><h3>Homeowners asking you for a price</h3><p>People in your area who want a floor done, not tire-kickers three states away or a list someone else already called.</p></div>
+    <div class="step"><h3>Nobody slips through</h3><p>Every one gets hit back fast and followed up until they book, before your competitor even sees their phone.</p></div>
+    <div class="step"><h3>Your town stays yours</h3><p>We work with one epoxy company per area. We'll never send your homeowners to the guy down the road.</p></div>
   </div>
 </div></section>
 
-<section class="s" style="padding-top:0"><div class="wrap">
-  <span class="eyebrow">Why this is different</span>
-  <div class="vs">
-    <div class="them"><h3>Retainer agencies and lead apps</h3><ul>
-      <li>$1,500+ a month whether your phone rings or not</li>
-      <li>Plus you fund the ad budget on top of their fee</li>
-      <li>6-month contracts and reports full of "impressions"</li>
-      <li>Lead apps sell the same homeowner to 3 to 5 contractors</li></ul></div>
-    <div class="us"><h3>Everpointe</h3><ul>
-      <li>You only pay for results. No retainer</li>
-      <li>We fund the ads and carry the risk</li>
-      <li>Exclusive, one epoxy company per area</li>
-      <li>Every homeowner texted back in seconds and followed up until they book</li></ul></div>
+<section class="s" style="padding-top:0"><div class="wrap narrow"><div class="offer">
+  <span class="tag">Why pay-per-result</span>
+  <h2 style="font-size:clamp(26px,3.6vw,36px);margin-bottom:0">Agencies get paid whether your phone rings or not. We don't.</h2>
+  <p>We put up the ad money and do all the work. You pay for the results we send. If it doesn't work, we're the ones who lose, so we only take on companies we know we can help.</p>
+  <p>You start small, see the quality for yourself, and turn it up when the jobs are coming in. No retainer, no long-term contract.</p>
+</div></div></section>
+
+<section class="s" id="results" style="padding-top:0"><div class="wrap">
+  <h2 style="margin-bottom:22px">What it looks like when it works</h2>
+  <div class="cards">
+    <div class="card"><div class="who">Epoxy floors · Albany, OR</div><b class="n">$41K closed</b><p>13 jobs from 38 leads. About 1 in 3 homeowners we sent him turned into a paid floor.</p></div>
+    <div class="card"><div class="who">Garage coatings · Tyler, TX</div><b class="n">53 leads in 6 days</b><p>Averaged 5 booked estimates a day in his first week.</p></div>
+    <div class="card"><div class="who">Permanent lighting · Memphis, TN</div><b class="n">$44K closed</b><p>A 22x return on his ad spend. Sold out his pre-holiday install slots.</p></div>
   </div>
+  <p class="muted" style="font-size:13px;margin-top:14px">Real results from individual partners. Not typical or guaranteed.</p>
 </div></section>
 
 <section class="s" style="padding-top:0"><div class="wrap">
   <div class="me">
     <img src="assets/trial/michael.jpg" alt="Michael Perry">
     <div>
-      <span class="eyebrow">It's Mike</span>
-      <h2 style="font-size:clamp(26px,3.4vw,36px)">You'll talk to me, not a sales rep.</h2>
-      <p>I run Everpointe. On the call I'll pull up your area, show you real ads and results from partners like you, and tell you straight whether it's a fit. If it isn't, I'll say so.</p>
+      <h2 style="font-size:clamp(26px,3.4vw,36px)">You'll talk to me, not a sales guy.</h2>
+      <p>I'm Mike, I run Everpointe. On a 20-minute call I'll pull up your town, show you the ads that are booking jobs right now, and tell you straight if it's a fit. If it's not, I'll tell you that too.</p>
       <div class="sig">– Michael Perry</div>
     </div>
   </div>
 </div></section>
 
 <section class="s" style="padding-top:0"><div class="wrap faq">
-  <span class="eyebrow">FAQ</span>
   <h2 style="margin-bottom:16px">Questions owners ask</h2>
-  <details><summary>What does it cost?</summary><p>A set price per result, based on your niche and area. We'll give you the exact number on the call. You start with a small prepaid starter pack, then you're billed weekly for the results you get. No monthly fee and no ad budget.</p></details>
-  <details><summary>What counts as a result?</summary><p>A homeowner in your area who asks for an estimate, either by form with their name and a working number, or by a call to your tracked line that lasts 60 seconds or more. Spam, fake numbers, duplicates, out-of-area and wrong-service requests are replaced free. If a homeowner never answers after 5 logged tries over 3 business days, you get 50% back as credit.</p></details>
-  <details><summary>Why no retainer?</summary><p>Because you shouldn't pay for an agency's time, you should pay for what lands on your phone. Bad results get replaced, so you're never paying for spam.</p></details>
+  <details><summary>What does it cost?</summary><p>A set price per result, based on your trade and your area. I'll give you the exact number on the call. No retainer, no ad budget, no long-term contract.</p></details>
+  <details><summary>What counts as a result?</summary><p>A real homeowner in your area asking you for an estimate. Junk, duplicates and fake numbers get replaced. You get the full rules in writing before anything starts.</p></details>
   <details><summary>Who is this for?</summary><p>Established epoxy, flake and garage floor companies with a crew that can take on more jobs. Already booked out? We can fill the pipeline while you add a crew.</p></details>
   <details><summary>Why only one company per area?</summary><p>If we ran ads for two coating companies in the same town, we'd be bidding against ourselves. One partner per area keeps every homeowner yours.</p></details>
-  <details><summary>Do I have to do anything?</summary><p>Send us job photos and answer your phone fast. We handle the ads, the follow-up texts and the reporting.</p></details>
+  <details><summary>Do I have to do anything?</summary><p>Send us job photos and answer your phone fast. We handle the rest.</p></details>
 </div></section>
 
 <section class="final"><div class="wrap">
-  <h2>Is your area <em class="hl">still open?</em></h2>
-  <p>One epoxy company per area. Check yours in about 60 seconds.</p>
-  <button class="btn" data-open>See if my area's open <span aria-hidden="true">→</span></button>
+  <h2>Is your area still open?</h2>
+  <p>One epoxy company per area. Once your town is taken, it's taken. Takes 60 seconds to check.</p>
+  <button class="btn" data-open>Check if my area's open <span aria-hidden="true">→</span></button>
 </div></section>
 </main>
 
@@ -260,7 +269,7 @@ fbq('init','30033682989554706');fbq('track','PageView');
   Results shown are from individual partners and are not typical or guaranteed. Your results depend on your market, pricing, ad spend and how fast you follow up. This site is not part of or endorsed by Facebook or Meta.
 </div></footer>
 
-<div class="stick" id="stick"><button class="btn" data-open>See if my area's open →</button></div>
+<div class="stick" id="stick"><button class="btn" data-open>Check if my area's open →</button></div>
 
 <!-- in-page survey -->
 <div class="qz" id="qz" role="dialog" aria-modal="true" aria-label="Check your area">
