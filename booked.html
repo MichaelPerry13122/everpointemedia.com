@@ -39,7 +39,7 @@ fbq('init','30033682989554706');fbq('track','PageView');/* Schedule is sent serv
   <ol class="b-list">
     <li><b>Have a rough number for your average job.</b> We use it to work out what a booked estimate is worth to you and whether your area makes sense.</li>
     <li><b>Know roughly how many more jobs a month your crew can take.</b> We size the ad spend to your real capacity, not a made-up number.</li>
-    <li><b>Be somewhere you can talk for 20 minutes.</b> We'll check if your area is open, show you real ads and leads from partners like you, and lay out the 30-day trial.</li>
+    <li><b>Be somewhere you can talk for 20 minutes.</b> We'll check if your area is open, show you real ads and results from partners like you, and <span id="bHow">lay out the 30-day trial</span>.</li>
   </ol>
   <p class="muted">No pressure on the call. If it isn't a fit, we'll tell you straight.</p>
 </main>
@@ -47,6 +47,14 @@ fbq('init','30033682989554706');fbq('track','PageView');/* Schedule is sent serv
 <script>
   // Set VIDEO_URL to a Loom/YouTube embed URL once Michael records the 60-second pre-call video.
   var VIDEO_URL = "";
+  // 12-15 offer test: /ppl and /trial save which arm they came from. PPL Call bookings get no server-side CAPI event (that fires on Retainer Call only, so setter bookings stay out), so the browser pixel sends Schedule for /ppl bookings.
+  try {
+    var a = JSON.parse(localStorage.getItem('ep_arm') || 'null');
+    if (a && Date.now() - a.t < 3 * 864e5) {
+      if (a.arm === 'ppl') { document.getElementById('bHow').textContent = 'walk you through how pay-per-result works'; fbq('track', 'Schedule', {content_name: 'ppl'}); }
+      localStorage.removeItem('ep_arm');
+    }
+  } catch (e) {}
   if (VIDEO_URL) { var v = document.getElementById('bVideo'); v.innerHTML = '<iframe src="' + VIDEO_URL + '" allowfullscreen title="Before our call"></iframe>'; v.hidden = false; }
 </script>
 </body>

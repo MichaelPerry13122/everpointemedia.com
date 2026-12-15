@@ -13,7 +13,7 @@ const FIELDS = {
 const LABELS = {
   room_for_more_jobs: 'Room for more jobs', where_jobs_come_from: 'Where jobs come from',
   monthly_ad_spend: 'Monthly ad spend', monthly_revenue: 'Monthly revenue', trial_retainer_fit: 'Budget fit',
-  business_name: 'Business', city_state: 'City, State', niche: 'Niche',
+  business_name: 'Business', city_state: 'City, State', niche: 'Niche', ppl_fit: 'Pay-per-result fit',
 };
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'Content-Type': 'application/json' } });
 
@@ -37,21 +37,23 @@ async function lead(req, env) {
   const phone = clean(d.phone).replace(/[^\d+]/g, '');
   if (!first || !/^\S+@\S+\.\S+$/.test(email) || phone.replace(/\D/g, '').length < 10) return json({ error: 'missing contact info' }, 400);
   const path = d.path === 'ppl' ? 'ppl' : 'retainer';
+  // 12-15: which landing page (= which agency ad campaign) they came from. /ppl = PPL arm, /trial = retainer arm of the Jan-Feb offer test
+  const page = d.page === 'ppl' ? 'ppl' : 'trial';
   const customFields = Object.entries(FIELDS).filter(([k]) => d[k]).map(([k, id]) => ({ id, field_value: clean(d[k]) }));
   const up = await ghl(env, '/contacts/upsert', {
     locationId: LOC, firstName: first, lastName: last, email, phone,
-    companyName: clean(d.business_name), source: 'everpointemedia.com/trial', customFields,
+    companyName: clean(d.business_name), source: 'everpointemedia.com/' + page, customFields,
   });
   const id = up.contact?.id;
   if (!id) throw new Error('no contact id: ' + JSON.stringify(up).slice(0, 200));
   const lines = Object.keys(LABELS).filter((k) => d[k]).map((k) => `${LABELS[k]}: ${clean(d[k])}`);
   const src = ['utm_source', 'utm_campaign', 'utm_content', 'fbclid'].filter((k) => d[k]).map((k) => `${k}=${clean(d[k])}`).join(' ');
   await ghl(env, `/contacts/${id}/notes`, { body:
-    `/trial survey → ${path === 'ppl' ? 'PPL path (pay per result)' : 'Retainer path (30-day trial)'}\n${lines.join('\n')}` +
+    `/${page} survey → ${path === 'ppl' ? 'PPL path (pay per result)' : 'Retainer path (30-day trial)'}\n${lines.join('\n')}` +
     `\nSMS consent: ${d.sms_consent ? 'yes' : 'no'} at ${new Date().toISOString()} from ${req.headers.get('CF-Connecting-IP') || '?'}` +
     (src ? `\nSource: ${src}` : '') });
   // tag last: "agency-survey" is the Survey Lead workflow trigger
-  await ghl(env, `/contacts/${id}/tags`, { tags: ['trial-funnel', 'path-' + path, 'agency-survey'] });
+  await ghl(env, `/contacts/${id}/tags`, { tags: [page === 'ppl' ? 'ppl-funnel' : 'trial-funnel', 'arm-' + page, 'path-' + path, 'agency-survey'] });
   return json({ ok: true, path });
 }
 

@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pay Per Result, No Retainer | Everpointe Media</title>
+<meta name="description" content="Epoxy and garage floor companies: no retainer, no ad budget. We run the ads and you only pay for results. One company per area. See if yours is open.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#07090f">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07090f;--bg2:#0c1019;--card:#111622;--line:#1f2636;--text:#eef1f7;--muted:#98a2b8;--accent:#5b8cff;--accent2:#7cc4ff;--green:#3ddc84;--gold:#f5c451;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:400 17px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+em.hl{font-style:normal;color:var(--accent2)}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;font-weight:800}
+h2{font-size:clamp(30px,4.4vw,46px)}
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2);margin-bottom:14px}
+.muted{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;cursor:pointer;font:700 17px Inter,sans-serif;color:#fff;text-decoration:none;background:linear-gradient(180deg,#6b97ff,#3f6fe8);padding:18px 30px;border-radius:999px;box-shadow:0 10px 30px -8px rgba(91,140,255,.6),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-ghost{background:transparent;border:1.5px solid #2c3650;box-shadow:none}
+/* header */
+.hdr{position:sticky;top:0;z-index:20;background:rgba(7,9,15,.82);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.06)}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px}
+.brand img{width:34px;height:34px;border-radius:8px;background:#fff;object-fit:contain}
+.hdr .btn{padding:10px 18px;font-size:14px}
+/* hero */
+.hero{position:relative;padding:64px 0 56px;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:-200px -100px auto;height:620px;background:radial-gradient(600px 340px at 20% 30%,rgba(91,140,255,.20),transparent 70%),radial-gradient(500px 300px at 85% 10%,rgba(124,196,255,.10),transparent 70%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#cdd6ea;border:1px solid #263049;background:rgba(255,255,255,.03);padding:7px 14px;border-radius:999px}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(245,196,81,.18)}
+.hero h1{font-size:clamp(40px,6vw,68px);margin:22px 0 20px}
+.hero p.sub{font-size:19px;color:#c3cbdc;max-width:560px}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;margin-top:30px}
+.cta-col{display:inline-flex;flex-direction:column;align-items:center}
+.micro{font-size:14px;color:var(--muted);margin-top:12px;text-align:center}
+.micro b{color:var(--gold);font-weight:600}
+.proofcard{background:linear-gradient(180deg,#121a2c,#0d1220);border:1px solid #233050;border-radius:24px;padding:30px;box-shadow:0 30px 80px -30px rgba(0,0,0,.8)}
+.proofcard .who{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.proofcard .big{font-size:84px;line-height:1;margin:10px 0 2px;color:var(--green);font-weight:800;letter-spacing:-.03em}
+.proofcard .lbl{font-size:22px;font-weight:700}
+.minis{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.minis div{border:1px solid #233050;background:rgba(255,255,255,.02);border-radius:14px;padding:14px 16px}
+.minis b{display:block;font-size:26px;line-height:1.1}
+.minis span{display:block;font-size:13px;line-height:1.35;color:var(--muted);margin-top:4px}
+.proofcard .note{font-size:12px;color:#6d7891;margin-top:16px}
+/* founding bar */
+.found{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2)}
+.found .wrap{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;padding-top:18px;padding-bottom:18px;font-size:15px;color:#cdd6ea}
+.found span:before{content:"✓";color:var(--green);font-weight:800;margin-right:8px}
+section.s{padding:84px 0}
+/* results */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px}
+.card .who{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.card b.n{display:block;font-size:44px;line-height:1.05;margin:14px 0 10px;letter-spacing:-.02em}
+.card p{font-size:15px;color:#b6bfd1}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:6px;counter-reset:st}
+.step{counter-increment:st;padding:28px;border-radius:var(--r);background:var(--card);border:1px solid var(--line)}
+.step:before{content:counter(st);display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:rgba(91,140,255,.14);color:var(--accent2);font-weight:800;margin-bottom:18px}
+.step h3{font-size:21px;margin-bottom:8px}
+.step p{font-size:15px;color:#b6bfd1}
+/* vs */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:6px}
+.vs>div{border-radius:var(--r);padding:30px;border:1px solid var(--line);background:var(--card)}
+.vs>div.us{border-color:#2e4a8a;background:linear-gradient(180deg,#121c33,#0e1426)}
+.vs h3{font-size:20px;margin-bottom:16px}
+.vs li{list-style:none;padding:9px 0 9px 32px;position:relative;font-size:16px;color:#c3cbdc;border-top:1px solid rgba(255,255,255,.05)}
+.vs li:first-child{border-top:0}
+.vs li:before{position:absolute;left:0;top:9px;font-weight:800}
+.vs .them li:before{content:"✕";color:#ff6b6b}
+.vs .us li:before{content:"✓";color:var(--green)}
+/* founder */
+.me{display:grid;grid-template-columns:220px 1fr;gap:40px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:36px}
+.me img{width:220px;height:220px;border-radius:20px;object-fit:cover}
+.me p{color:#c3cbdc;margin-top:12px}
+.me .sig{font-size:18px;font-weight:600;color:#fff;margin-top:16px}
+/* faq */
+.faq{max-width:820px;margin:0 auto}
+.faq details{border-bottom:1px solid var(--line);padding:20px 0}
+.faq summary{cursor:pointer;font-weight:600;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";color:var(--accent2);font-size:24px;line-height:1}
+.faq details[open] summary:after{content:"–"}
+.faq p{margin-top:12px;color:#b6bfd1;font-size:16px}
+.final{text-align:center;padding:96px 0;background:radial-gradient(600px 260px at 50% 0%,rgba(91,140,255,.16),transparent 70%)}
+.final p{max-width:560px;margin:16px auto 30px;color:#c3cbdc}
+footer{border-top:1px solid var(--line);padding:30px 0 120px;font-size:13px;color:#6d7891}
+footer a{color:#8590a8}
+/* sticky mobile cta */
+.stick{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(7,9,15,.92);backdrop-filter:blur(12px);border-top:1px solid rgba(255,255,255,.07);display:none;transform:translateY(110%);transition:transform .25s}
+.stick.on{transform:none}
+.stick .btn{width:100%;padding:16px}
+/* quiz overlay */
+.qz{position:fixed;inset:0;z-index:50;background:var(--bg);display:none;flex-direction:column}
+.qz.on{display:flex}
+.qz-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 20px;max-width:640px;width:100%;margin:0 auto}
+.qz-x,.qz-back{background:none;border:0;color:var(--muted);font:600 15px Inter,sans-serif;cursor:pointer;padding:8px}
+.qz-bar{flex:1;height:6px;border-radius:9px;background:#1a2132;overflow:hidden}
+.qz-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .3s}
+.qz-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.qz-step{max-width:640px;margin:0 auto;padding:24px 20px 40px;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.qz-step h2{font-size:clamp(26px,5.5vw,34px);margin-bottom:10px}
+.qz-step .help{color:var(--muted);font-size:15px;margin-bottom:22px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:12px;color:var(--text);font:600 17px Inter,sans-serif;cursor:pointer;transition:border-color .12s,background .12s}
+.opt:hover{border-color:#34436a}
+.opt.sel{border-color:var(--accent);background:#14203a}
+.opt i{flex:0 0 22px;height:22px;border-radius:50%;border:2px solid #3a4560}
+.opt.sel i{border:7px solid var(--accent)}
+.fld{margin-bottom:14px}
+.fld label{display:block;font-size:14px;font-weight:600;color:#c3cbdc;margin-bottom:6px}
+.fld input{width:100%;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px;color:var(--text);font:500 17px Inter,sans-serif;outline:none}
+.fld input:focus{border-color:var(--accent)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.consent{display:flex;gap:12px;align-items:flex-start;font-size:12.5px;line-height:1.5;color:var(--muted);margin:6px 0 20px;cursor:pointer}
+.consent input{margin-top:3px;width:18px;height:18px;flex:0 0 18px;accent-color:var(--accent)}
+.qz .btn{width:100%}
+.err{color:#ff8a8a;font-size:14px;margin:-6px 0 14px;min-height:0}
+.done{text-align:center;padding-top:40px}
+.done .ic{width:72px;height:72px;border-radius:50%;margin:0 auto 22px;display:grid;place-items:center;font-size:34px;font-weight:800;background:rgba(61,220,132,.14);color:var(--green)}
+.done ul{text-align:left;margin:22px 0 26px}
+.done li{list-style:none;padding:10px 0 10px 32px;position:relative;color:#c3cbdc;border-top:1px solid var(--line)}
+.done li:before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:800}
+.hp{position:absolute;left:-9999px}
+@media(max-width:900px){
+  .hero{padding:36px 0 40px}
+  .hero .wrap,.cards,.steps,.vs,.me{grid-template-columns:1fr}
+  .hero .wrap{gap:36px}
+  .hero p.sub{font-size:17px}
+  .cta-row .btn,.cta-col{width:100%}
+  .cta-row .btn-ghost{display:none}
+  section.s{padding:60px 0}
+  .me{padding:24px;gap:20px;text-align:center}
+  .me img{margin:0 auto;width:160px;height:160px}
+  .stick{display:block}
+  .hdr .btn{display:none}
+  .two{grid-template-columns:1fr}
+  .proofcard .big{font-size:68px}
+}
+</style>
+<!-- Meta pixel: Everpointe Contractor Funnel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','30033682989554706');fbq('track','PageView');
+</script>
+</head>
+<body>
+
+<header class="hdr"><div class="wrap">
+  <span class="brand"><img src="assets/logo.png" alt=""> Everpointe Media</span>
+  <button class="btn" data-open>Check My Area</button>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div>
+    <span class="pill"><i></i>For epoxy &amp; garage floor companies</span>
+    <h1>Stop paying retainers. <em class="hl">Pay per result.</em></h1>
+    <p class="sub">We run the ads on our dime, text every homeowner back in seconds and follow up until they book. You don't pay a monthly fee or fund an ad budget. You pay for results, and that's it.</p>
+    <div class="cta-row">
+      <div class="cta-col">
+        <button class="btn" data-open>See if my area's open <span aria-hidden="true">→</span></button>
+        <p class="micro"><b>One epoxy company per area.</b> Takes about 60 seconds.</p>
+      </div>
+      <a class="btn btn-ghost" href="#results">See results</a>
+    </div>
+  </div>
+  <div class="proofcard">
+    <div class="who">Real partner result · Memphis, TN</div>
+    <div class="big">$44K</div>
+    <div class="lbl">in closed jobs</div>
+    <div class="minis">
+      <div><b>$2K</b><span>in ad spend</span></div>
+      <div><b style="color:var(--green)">22x</b><span>return on ad spend</span></div>
+    </div>
+    <div class="note">Results from individual partners. Not typical or guaranteed.</div>
+  </div>
+</div></section>
+
+<div class="found"><div class="wrap">
+  <span>No retainer, no monthly fee</span><span>No ad budget, we carry the ad spend</span><span>No long-term contract</span>
+</div></div>
+
+<section class="s" id="results"><div class="wrap">
+  <span class="eyebrow">Real partner results</span>
+  <div class="cards">
+    <div class="card"><div class="who">Permanent lighting · Memphis, TN</div><b class="n">$44K closed</b><p>From $2K in ad spend, a 22x return. Sold out his pre-holiday install slots.</p></div>
+    <div class="card"><div class="who">Epoxy floors · Albany, OR</div><b class="n">$28K closed</b><p>Gave estimates on 22 of our leads and won 8 jobs in 5 weeks, at about $3,500 a job.</p></div>
+    <div class="card"><div class="who">Garage coatings · Tyler, TX</div><b class="n">53 leads in 6 days</b><p>Under $1,000 in ad spend ($18.50 per lead). Booked an average of 5 estimates a day.</p></div>
+  </div>
+</div></section>
+
+<section class="s" style="padding-top:0"><div class="wrap">
+  <span class="eyebrow">How pay-per-result works</span>
+  <div class="steps">
+    <div class="step"><h3>20-minute call</h3><p>We look at your area, your average job and what a result is worth to you. If your area is taken, we tell you on the spot.</p></div>
+    <div class="step"><h3>Start small</h3><p>You start with a small starter pack so you can see the quality before you commit to more. We build the ads from your photos and launch in about a week.</p></div>
+    <div class="step"><h3>Pay as results come in</h3><p>After the starter pack you're billed weekly for the results you got. Want more? We turn it up. Need a break? We turn it down.</p></div>
+  </div>
+</div></section>
+
+<section class="s" style="padding-top:0"><div class="wrap">
+  <span class="eyebrow">Why this is different</span>
+  <div class="vs">
+    <div class="them"><h3>Retainer agencies and lead apps</h3><ul>
+      <li>$1,500+ a month whether your phone rings or not</li>
+      <li>Plus you fund the ad budget on top of their fee</li>
+      <li>6-month contracts and reports full of "impressions"</li>
+      <li>Lead apps sell the same homeowner to 3 to 5 contractors</li></ul></div>
+    <div class="us"><h3>Everpointe</h3><ul>
+      <li>You only pay for results. No retainer</li>
+      <li>We fund the ads and carry the risk</li>
+      <li>Exclusive, one epoxy company per area</li>
+      <li>Every homeowner texted back in seconds and followed up until they book</li></ul></div>
+  </div>
+</div></section>
+
+<section class="s" style="padding-top:0"><div class="wrap">
+  <div class="me">
+    <img src="assets/trial/michael.jpg" alt="Michael Perry">
+    <div>
+      <span class="eyebrow">It's Mike</span>
+      <h2 style="font-size:clamp(26px,3.4vw,36px)">You'll talk to me, not a sales rep.</h2>
+      <p>I run Everpointe. On the call I'll pull up your area, show you real ads and results from partners like you, and tell you straight whether it's a fit. If it isn't, I'll say so.</p>
+      <div class="sig">– Michael Perry</div>
+    </div>
+  </div>
+</div></section>
+
+<section class="s" style="padding-top:0"><div class="wrap faq">
+  <span class="eyebrow">FAQ</span>
+  <h2 style="margin-bottom:16px">Questions owners ask</h2>
+  <details><summary>What does it cost?</summary><p>A set price per result, based on your niche and area. We'll give you the exact number on the call. You start with a small prepaid starter pack, then you're billed weekly for the results you get. No monthly fee and no ad budget.</p></details>
+  <details><summary>What counts as a result?</summary><p>A homeowner in your area who asks for an estimate and sends their contact info. Spam, fake numbers and duplicates get replaced.</p></details>
+  <details><summary>Why no retainer?</summary><p>Because you shouldn't pay for an agency's time, you should pay for what lands on your phone. If we don't deliver, we don't get paid.</p></details>
+  <details><summary>Who is this for?</summary><p>Established epoxy, flake and garage floor companies with a crew that can take on more jobs. Already booked out? We can fill the pipeline while you add a crew.</p></details>
+  <details><summary>Why only one company per area?</summary><p>If we ran ads for two coating companies in the same town, we'd be bidding against ourselves. One partner per area keeps every homeowner yours.</p></details>
+  <details><summary>Do I have to do anything?</summary><p>Send us job photos and answer your phone fast. We handle the ads, the follow-up texts and the reporting.</p></details>
+</div></section>
+
+<section class="final"><div class="wrap">
+  <h2>Is your area <em class="hl">still open?</em></h2>
+  <p>One epoxy company per area. Check yours in about 60 seconds.</p>
+  <button class="btn" data-open>See if my area's open <span aria-hidden="true">→</span></button>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  © 2026 Everpointe Media · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a><br>
+  Results shown are from individual partners and are not typical or guaranteed. Your results depend on your market, pricing, ad spend and how fast you follow up. This site is not part of or endorsed by Facebook or Meta.
+</div></footer>
+
+<div class="stick" id="stick"><button class="btn" data-open>See if my area's open →</button></div>
+
+<!-- in-page survey -->
+<div class="qz" id="qz" role="dialog" aria-modal="true" aria-label="Check your area">
+  <div class="qz-top">
+    <button class="qz-back" id="qzBack" aria-label="Back">←</button>
+    <div class="qz-bar"><i id="qzBar"></i></div>
+    <button class="qz-x" id="qzX" aria-label="Close">✕</button>
+  </div>
+  <div class="qz-body"><div id="qzStep"></div></div>
+</div>
+
+<script>
+(function(){
+  // ---- settings ----
+  var NICHE = 'Epoxy';            // GHL "Niche" field; change when the ads switch niche
+  var NICHE_WORD = 'epoxy';
+  var CAL = {
+    retainer: 'https://links.everpointemedia.com/widget/booking/mIg4923sLduOKsuhrv6m',
+    ppl: 'https://links.everpointemedia.com/widget/booking/ZwccHrVoiwxYvc9gYVFG'
+  };
+  // Option values must match the GHL radio options exactly (shown text can differ).
+  var STEPS = [
+    {k:'room_for_more_jobs', q:'Do you have room on your schedule for more jobs right now?', o:[
+      ['Yes, I want more jobs'], ['Yes, things are slow and I need work'],
+      ["No, I'm booked out", "I'm booked out, but want to grow"], ['Not right now, just looking']]},
+    {k:'where_jobs_come_from', q:'Where do most of your jobs come from right now?', o:[
+      ['Referrals and word of mouth'], ['Angi, HomeAdvisor or Thumbtack'], ['Ads or my website'], ['Not much is coming in right now']]},
+    {k:'monthly_revenue', q:'Roughly what does your business do per month?', o:[
+      ['Under $30k'], ['$30k-$75k', '$30k – $75k'], ['$75k-$150k', '$75k – $150k'], ['$150k-$300k', '$150k – $300k'], ['$300k+']]},
+    {k:'ppl_fit', q:'Last one. Does this work for you?',
+      help:'You pay a set price per result, no monthly fee and no ad budget. You start with a small prepaid starter pack so you can see the quality, then you\'re billed weekly for what you get.', o:[
+      ['Yes, that works'], ['Maybe, depends on the price per result'], ["No, I'm not ready to spend on marketing"]]},
+    {k:'biz', q:'Which business is this for?', help:'We only work with one '+NICHE_WORD+' company per area.', fields:[
+      ['business_name','Business name','text','organization'], ['city_state','City and state','text','address-level2']]},
+    {k:'contact', q:'Where should we send your area check?', help:'You\'ll pick a call time on the next screen.', fields:[
+      ['first_name','First name','text','given-name'], ['last_name','Last name','text','family-name'],
+      ['phone','Mobile phone','tel','tel'], ['email','Email','email','email']], last:true}
+  ];
+  var DQ = {'Not right now, just looking':1, "No, I'm not ready to spend on marketing":1}; // booked-out owners still go through: they may want us to run it or hire another crew
+  var data = {niche: NICHE, page: 'ppl'}, i = 0, hist = [];
+  var qz = document.getElementById('qz'), box = document.getElementById('qzStep'), bar = document.getElementById('qzBar');
+  var u = new URLSearchParams(location.search);
+  ['utm_source','utm_campaign','utm_content','fbclid'].forEach(function(k){ if(u.get(k)) data[k]=u.get(k); });
+
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function open(){ qz.classList.add('on'); document.body.style.overflow='hidden'; if(!hist.length) render(); if(!data._opened){data._opened=1; fbq('trackCustom','SurveyStart');} }
+  function close(){ qz.classList.remove('on'); document.body.style.overflow=''; }
+  function path(){ return 'ppl'; } // /ppl never routes to the retainer (Michael 12-15)
+
+  function render(){
+    var s = STEPS[i]; bar.style.width = (i/STEPS.length*100)+'%';
+    document.getElementById('qzBack').style.visibility = i ? 'visible' : 'hidden';
+    var h = '<div class="qz-step"><h2>'+esc(s.q)+'</h2>'+(s.help?'<p class="help">'+esc(s.help)+'</p>':'<div style="height:14px"></div>');
+    if (s.o) s.o.forEach(function(o){ h += '<button class="opt'+(data[s.k]===o[0]?' sel':'')+'" data-v="'+esc(o[0])+'"><i></i>'+esc(o[1]||o[0])+'</button>'; });
+    else {
+      var f = s.fields.slice(), pairs = s.last ? [[f[0],f[1]],[f[2]],[f[3]]] : f.map(function(x){return [x];});
+      pairs.forEach(function(row){
+        h += row.length>1 ? '<div class="two">' : '';
+        row.forEach(function(x){ h += '<div class="fld"><label for="f_'+x[0]+'">'+x[1]+'</label><input id="f_'+x[0]+'" name="'+x[0]+'" type="'+x[2]+'" autocomplete="'+x[3]+'" value="'+esc(data[x[0]]||'')+'"'+(x[2]==='tel'?' inputmode="tel"':'')+'></div>'; });
+        h += row.length>1 ? '</div>' : '';
+      });
+      if (s.last) h += '<input class="hp" name="website" tabindex="-1" autocomplete="off"><label class="consent"><input type="checkbox" id="f_sms"><span>I agree to receive text messages from Everpointe Media about my inquiry and call, including appointment reminders. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase. See our <a href="privacy.html" target="_blank">Privacy Policy</a> and <a href="terms.html" target="_blank">Terms</a>.</span></label>';
+      h += '<div class="err" id="qzErr"></div><button class="btn" id="qzNext">'+(s.last?'Check my area →':'Continue →')+'</button>';
+    }
+    box.innerHTML = h + '</div>';
+    box.parentNode.scrollTop = 0;
+    box.querySelectorAll('.opt').forEach(function(b){ b.onclick = function(){
+      data[s.k] = b.getAttribute('data-v'); b.classList.add('sel');
+      setTimeout(function(){ if (DQ[data[s.k]]) return soft(); next(); }, 180);
+    };});
+    var nb = document.getElementById('qzNext'); if (nb) nb.onclick = submitFields;
+    var first = box.querySelector('input:not(.hp)'); if (first && window.innerWidth > 900) first.focus();
+  }
+  function next(){ hist.push(i); i++; while (STEPS[i].skip && STEPS[i].skip()) { delete data[STEPS[i].k]; i++; } render(); }
+  function submitFields(){
+    var s = STEPS[i], err = document.getElementById('qzErr'), ok = true;
+    s.fields.forEach(function(x){ var v = document.getElementById('f_'+x[0]).value.trim(); data[x[0]] = v; if(!v && x[0]!=='last_name') ok = false; });
+    if (!ok) { err.textContent = 'Please fill in every field.'; return; }
+    if (!s.last) return next();
+    if (!/^\S+@\S+\.\S+$/.test(data.email)) { err.textContent = 'Please check your email.'; return; }
+    if (data.phone.replace(/\D/g,'').length < 10) { err.textContent = 'Please enter a 10-digit phone number.'; return; }
+    data.sms_consent = document.getElementById('f_sms').checked;
+    data.website = box.querySelector('.hp').value;
+    data.path = path();
+    var btn = document.getElementById('qzNext'); btn.disabled = true; btn.textContent = 'Checking your area…';
+    fetch('/api/lead', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data)})
+      .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+      .then(function(){ fbq('track','Lead',{content_name: data.path}); try{localStorage.setItem('ep_arm', JSON.stringify({arm:'ppl', t:Date.now()}));}catch(e){} bar.style.width='100%'; result(); })
+      .catch(function(){ btn.disabled=false; btn.textContent='Check my area →'; err.textContent='Something went wrong. Please try again, or text us at (303) 241-5512.'; });
+  }
+  function calUrl(p){
+    var q = new URLSearchParams({first_name:data.first_name, last_name:data.last_name, email:data.email, phone:data.phone});
+    return CAL[p] + '?' + q.toString();
+  }
+  function result(){
+    document.getElementById('qzBack').style.visibility='hidden';
+    var city = esc(data.city_state || 'your area');
+    box.innerHTML = '<div class="qz-step done"><div class="ic">✓</div><h2>Good news. '+city+' looks open.</h2><p class="help">Pick a time for your 20-minute call. Taking you to the calendar…</p><a class="btn" href="'+esc(calUrl('ppl'))+'">Pick my call time →</a></div>';
+    setTimeout(function(){ location.href = calUrl('ppl'); }, 1600);
+  }
+  function soft(){
+    bar.style.width='100%'; document.getElementById('qzBack').style.visibility='hidden';
+    box.innerHTML = '<div class="qz-step done"><div class="ic" style="background:rgba(91,140,255,.14);color:var(--accent2)">👍</div><h2>No problem. Check back when you\'re ready to get started.</h2><p class="help">We only take one '+NICHE_WORD+' company per area, so the sooner you check, the better the odds yours is still open.</p><button class="btn btn-ghost" id="qzDone">Back to the page</button></div>';
+    document.getElementById('qzDone').onclick = close;
+  }
+  document.getElementById('qzBack').onclick = function(){ if(hist.length){ i = hist.pop(); render(); } };
+  document.getElementById('qzX').onclick = close;
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') close(); });
+  document.querySelectorAll('[data-open]').forEach(function(b){ b.onclick = open; });
+  if (location.hash === '#apply') open();
+  // sticky mobile CTA after the hero
+  var st = document.getElementById('stick'), hero = document.querySelector('.hero');
+  new IntersectionObserver(function(e){ st.classList.toggle('on', !e[0].isIntersecting); }).observe(hero);
+})();
+</script>
+</body>
+</html>
