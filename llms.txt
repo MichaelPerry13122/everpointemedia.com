@@ -21,7 +21,7 @@
 ## Services
 - Landing pages and lead forms per trade and service area
 - Paid acquisition (Google Ads, Meta Lead Ads), funded and managed by Everpointe
-- Call and form tracking with source tagging (calls qualify at 30 seconds or longer)
+- Call and form tracking with source tagging (calls qualify at 60 seconds or longer)
 - Instant lead delivery, CRM pipeline and weekly itemized billing
 
 ## Verticals served
