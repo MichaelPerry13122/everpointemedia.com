@@ -1,5 +1,5 @@
 // Runs only for /assets/*.mp4 and /api/* (see run_worker_first in wrangler.jsonc).
-// /api/lead: the in-page survey on /trial posts here; we upsert the contact into GHL (Everpointe Media sub-account).
+// /api/lead: the in-page surveys on /ppl and the homepage post here; we upsert the contact into GHL (Everpointe Media sub-account).
 // Static assets ignore Range requests, and iPhone Safari won't play video without 206 responses.
 const GHL = 'https://services.leadconnectorhq.com';
 const LOC = 'iR5Vtp0kMTBD8iOhv401';
@@ -36,9 +36,8 @@ async function lead(req, env) {
   const first = clean(d.first_name), last = clean(d.last_name), email = clean(d.email).toLowerCase();
   const phone = clean(d.phone).replace(/[^\d+]/g, '');
   if (!first || !/^\S+@\S+\.\S+$/.test(email) || phone.replace(/\D/g, '').length < 10) return json({ error: 'missing contact info' }, 400);
-  const path = d.path === 'ppl' ? 'ppl' : 'retainer';
-  // 12-15: which landing page (= which agency ad campaign) they came from. /ppl = PPL arm, /trial = retainer arm of the Jan-Feb offer test
-  const page = d.page === 'ppl' ? 'ppl' : d.page === 'home' ? 'home' : 'trial'; // home = everpointemedia.com/ quiz (not part of the A/B test)
+  const path = 'ppl'; // PPL-only since 12-16 (retainer offer retired)
+  const page = d.page === 'home' ? 'home' : 'ppl'; // which page's quiz: /ppl (agency ads, IG) or the homepage
   const customFields = Object.entries(FIELDS).filter(([k]) => d[k]).map(([k, id]) => ({ id, field_value: clean(d[k]) }));
   const up = await ghl(env, '/contacts/upsert', {
     locationId: LOC, firstName: first, lastName: last, email, phone,
@@ -49,7 +48,7 @@ async function lead(req, env) {
   const lines = Object.keys(LABELS).filter((k) => d[k]).map((k) => `${LABELS[k]}: ${clean(d[k])}`);
   const src = ['utm_source', 'utm_campaign', 'utm_content', 'fbclid'].filter((k) => d[k]).map((k) => `${k}=${clean(d[k])}`).join(' ');
   await ghl(env, `/contacts/${id}/notes`, { body:
-    `/${page} survey → ${path === 'ppl' ? 'PPL path (pay per result)' : 'Retainer path (30-day trial)'}\n${lines.join('\n')}` +
+    `/${page} survey → PPL (pay per result)\n${lines.join('\n')}` +
     `\nSMS consent: ${d.sms_consent ? 'yes' : 'no'} at ${new Date().toISOString()} from ${req.headers.get('CF-Connecting-IP') || '?'}` +
     (src ? `\nSource: ${src}` : '') });
   // tag last: "agency-survey" is the Survey Lead workflow trigger

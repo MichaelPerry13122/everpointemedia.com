@@ -287,7 +287,6 @@ fbq('init','30033682989554706');fbq('track','PageView');
   var NICHE = 'Epoxy';            // GHL "Niche" field; change when the ads switch niche
   var NICHE_WORD = 'epoxy';
   var CAL = {
-    retainer: 'https://links.everpointemedia.com/widget/booking/mIg4923sLduOKsuhrv6m',
     ppl: 'https://links.everpointemedia.com/widget/booking/ZwccHrVoiwxYvc9gYVFG'
   };
   // Option values must match the GHL radio options exactly (shown text can differ).
@@ -317,7 +316,7 @@ fbq('init','30033682989554706');fbq('track','PageView');
   function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   function open(){ qz.classList.add('on'); document.body.style.overflow='hidden'; if(!hist.length) render(); if(!data._opened){data._opened=1; fbq('trackCustom','SurveyStart');} }
   function close(){ qz.classList.remove('on'); document.body.style.overflow=''; }
-  function path(){ return 'ppl'; } // /ppl never routes to the retainer (Michael 12-15)
+  function path(){ return 'ppl'; } // PPL-only since 12-16
 
   function render(){
     var s = STEPS[i]; bar.style.width = (i/STEPS.length*100)+'%';
