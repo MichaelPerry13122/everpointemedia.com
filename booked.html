@@ -51,6 +51,7 @@ fbq('init','30033682989554706');fbq('track','PageView');/* Schedule is sent serv
   try {
     var a = JSON.parse(localStorage.getItem('ep_arm') || 'null');
     if (a && Date.now() - a.t < 3 * 864e5) {
+      if (a.arm === 'home') document.getElementById('bHow').textContent = 'walk you through how pay-per-result works';
       if (a.arm === 'ppl') { document.getElementById('bHow').textContent = 'walk you through how pay-per-result works'; fbq('track', 'Schedule', {content_name: 'ppl'}); }
       localStorage.removeItem('ep_arm');
     }
