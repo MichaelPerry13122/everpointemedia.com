@@ -4,16 +4,21 @@
 const GHL = 'https://services.leadconnectorhq.com';
 const LOC = 'iR5Vtp0kMTBD8iOhv401';
 // survey key -> GHL custom field id (existing "Agency Quiz" fields, so the values match the radio options)
+// (folder "PPL Quiz"; Trade + Pay-per-result fit added 12-19, retainer-era fields dropped)
 const FIELDS = {
-  room_for_more_jobs: 'NbD3GuXUoJBCytgthn0T', where_jobs_come_from: 'D6Wurrlcuog6Rshw5W9s',
-  monthly_ad_spend: 'fBtavZQnwSC9VmQGoUMf', monthly_revenue: 'WyoXadfpUCWVDLRLyck6',
-  trial_retainer_fit: 'x1xvpgoW61v2c2J60Mjv', business_name: 'kxUO5gewnY0poedhDRXW',
+  trade: 'QMlATKHMhlYpn8ZH08Ur', room_for_more_jobs: 'NbD3GuXUoJBCytgthn0T',
+  where_jobs_come_from: 'D6Wurrlcuog6Rshw5W9s', monthly_revenue: 'WyoXadfpUCWVDLRLyck6',
+  ppl_fit: 'sejkEKcP2g3HZCe26AYu', business_name: 'kxUO5gewnY0poedhDRXW',
   city_state: 'kAXlPvJaGS3AGk5ubMNO', niche: 'iQ6TGOSzjrQqAqAWTW8L',
 };
 const LABELS = {
-  room_for_more_jobs: 'Room for more jobs', where_jobs_come_from: 'Where jobs come from',
-  monthly_ad_spend: 'Monthly ad spend', monthly_revenue: 'Monthly revenue', trial_retainer_fit: 'Budget fit',
-  business_name: 'Business', city_state: 'City, State', niche: 'Niche', trade: 'Trade', ppl_fit: 'Pay-per-result fit',
+  trade: 'Trade', room_for_more_jobs: 'Room for more jobs', where_jobs_come_from: 'Where jobs come from',
+  monthly_revenue: 'Monthly revenue', ppl_fit: 'Pay-per-result fit',
+  business_name: 'Business', city_state: 'City, State', niche: 'Niche',
+};
+// homepage "trade" answer -> GHL Niche option (the Hub and setters filter on Niche)
+const TRADE_NICHE = {
+  'Epoxy & floor coatings': 'Epoxy', 'Concrete & patios': 'Concrete', 'Artificial turf': 'Artificial Grass', 'Patio covers': 'Patio Covers',
 };
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'Content-Type': 'application/json' } });
 
@@ -38,6 +43,7 @@ async function lead(req, env) {
   if (!first || !/^\S+@\S+\.\S+$/.test(email) || phone.replace(/\D/g, '').length < 10) return json({ error: 'missing contact info' }, 400);
   const path = 'ppl'; // PPL-only since 12-16 (retainer offer retired)
   const page = d.page === 'home' ? 'home' : 'ppl'; // which page's quiz: /ppl (agency ads, IG) or the homepage
+  if (!d.niche && TRADE_NICHE[d.trade]) d.niche = TRADE_NICHE[d.trade];
   const customFields = Object.entries(FIELDS).filter(([k]) => d[k]).map(([k, id]) => ({ id, field_value: clean(d[k]) }));
   const up = await ghl(env, '/contacts/upsert', {
     locationId: LOC, firstName: first, lastName: last, email, phone,

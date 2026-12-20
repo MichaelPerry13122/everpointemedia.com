@@ -394,7 +394,7 @@ fbq('init','30033682989554706');fbq('track','PageView');
     data.website = box.querySelector('.hp').value;
     data.path = path();
     var btn = document.getElementById('qzNext'); btn.disabled = true; btn.textContent = 'Checking your area…';
-    if (data.trade && data.trade.indexOf('Epoxy')===0) data.niche = NICHE; // GHL Niche field only knows Epoxy; other trades go in the note
+    // Niche is set by the worker from the trade answer (12-19)
     fetch('/api/lead', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data)})
       .then(function(r){ if(!r.ok) throw 0; return r.json(); })
       .then(function(){ fbq('track','Lead',{content_name: data.path}); try{localStorage.setItem('ep_arm', JSON.stringify({arm:'home', t:Date.now()}));}catch(e){} bar.style.width='100%'; result(); })
