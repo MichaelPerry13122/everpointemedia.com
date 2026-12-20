@@ -4,9 +4,9 @@
 const GHL = 'https://services.leadconnectorhq.com';
 const LOC = 'iR5Vtp0kMTBD8iOhv401';
 // survey key -> GHL custom field id (existing "Agency Quiz" fields, so the values match the radio options)
-// (folder "PPL Quiz"; Trade + Pay-per-result fit added 12-19, retainer-era fields dropped)
+// (folder "PPL Quiz"; 12-19: the trade question writes to Niche only, the Trade field is gone)
 const FIELDS = {
-  trade: 'QMlATKHMhlYpn8ZH08Ur', room_for_more_jobs: 'NbD3GuXUoJBCytgthn0T',
+  room_for_more_jobs: 'NbD3GuXUoJBCytgthn0T',
   where_jobs_come_from: 'D6Wurrlcuog6Rshw5W9s', monthly_revenue: 'WyoXadfpUCWVDLRLyck6',
   ppl_fit: 'sejkEKcP2g3HZCe26AYu', business_name: 'kxUO5gewnY0poedhDRXW',
   city_state: 'kAXlPvJaGS3AGk5ubMNO', niche: 'iQ6TGOSzjrQqAqAWTW8L',
@@ -18,7 +18,7 @@ const LABELS = {
 };
 // homepage "trade" answer -> GHL Niche option (the Hub and setters filter on Niche)
 const TRADE_NICHE = {
-  'Epoxy & floor coatings': 'Epoxy', 'Concrete & patios': 'Concrete', 'Artificial turf': 'Artificial Grass', 'Patio covers': 'Patio Covers',
+  'Epoxy & floor coatings': 'Epoxy', 'Concrete & patios': 'Concrete', 'Artificial turf': 'Artificial Grass', 'Patio covers': 'Patio Covers', 'Something else': 'Other',
 };
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'Content-Type': 'application/json' } });
 
