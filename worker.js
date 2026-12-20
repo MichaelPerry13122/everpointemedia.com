@@ -42,7 +42,7 @@ async function lead(req, env) {
   const phone = clean(d.phone).replace(/[^\d+]/g, '');
   if (!first || !/^\S+@\S+\.\S+$/.test(email) || phone.replace(/\D/g, '').length < 10) return json({ error: 'missing contact info' }, 400);
   const path = 'ppl'; // PPL-only since 12-16 (retainer offer retired)
-  const page = d.page === 'home' ? 'home' : 'ppl'; // which page's quiz: /ppl (agency ads, IG) or the homepage
+  const page = d.page === 'call' ? 'call' : 'home'; // /call = the one landing page (ads, IG, organic); homepage = same quiz (12-19)
   if (!d.niche && TRADE_NICHE[d.trade]) d.niche = TRADE_NICHE[d.trade];
   const customFields = Object.entries(FIELDS).filter(([k]) => d[k]).map(([k, id]) => ({ id, field_value: clean(d[k]) }));
   const up = await ghl(env, '/contacts/upsert', {
