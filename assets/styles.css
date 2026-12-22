@@ -54,7 +54,7 @@ p{margin:0 0 16px;color:var(--soft)}
   display:grid;place-items:center;color:#1a1204;font-weight:900;
 }
 .brand-mark-img{
-  height:34px;width:auto;display:block;
+  height:26px;width:auto;display:block;
 }
 .nav-links{display:flex;gap:28px;align-items:center}
 .nav-links a{color:var(--soft);font-size:15px;font-weight:500}
