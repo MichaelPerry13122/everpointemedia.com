@@ -12,7 +12,7 @@ const FIELDS = {
   city_state: 'kAXlPvJaGS3AGk5ubMNO', niche: 'iQ6TGOSzjrQqAqAWTW8L',
 };
 const LABELS = {
-  trade: 'Trade', room_for_more_jobs: 'Room for more jobs', where_jobs_come_from: 'Where jobs come from',
+  trade: 'Trade', other_trade: 'Other trade', room_for_more_jobs: 'Room for more jobs', where_jobs_come_from: 'Where jobs come from',
   monthly_revenue: 'Monthly revenue', ppl_fit: 'Pay-per-result fit',
   business_name: 'Business', city_state: 'City, State', niche: 'Niche',
 };
