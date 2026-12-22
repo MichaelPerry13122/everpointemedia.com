@@ -81,16 +81,7 @@ section.s{padding:88px 0}
 .step h3{font-size:23px;margin:12px 0 8px}
 .step p{color:var(--ink2)}
 /* compare */
-.cmp{width:100%;border-collapse:separate;border-spacing:0;margin-top:38px;font-size:17px;line-height:1.4}
-.cmp th,.cmp td{text-align:left;vertical-align:top;padding:18px 20px;border-bottom:1px solid var(--line)}
-.cmp thead th{font:800 19px Archivo,Inter,sans-serif}
-.cmp tbody th{font-weight:600;color:var(--muted);width:24%}
-.cmp td,.cmp thead th{color:var(--bad)}
-.cmp .us{background:rgba(61,220,132,.09);color:var(--good)!important;font-weight:600}
-.cmp thead .us{border-radius:14px 14px 0 0;color:var(--good)}
-.cmp tbody tr:last-child .us{border-radius:0 0 14px 14px}
-/* chart version */
-.chart{display:grid;grid-template-columns:1.12fr 1fr 1fr;gap:20px;margin-top:38px}
+.chart{display:grid;grid-template-columns:1fr 1fr 1.12fr;gap:20px;margin-top:38px}
 .chart>div{border:1px solid rgba(255,112,112,.28);background:rgba(255,112,112,.05);border-radius:var(--r);padding:28px 26px}
 .chart .us{border:2px solid var(--good);background:rgba(61,220,132,.08)}
 .chart h3{font-size:24px;margin-bottom:10px;color:var(--bad)}
@@ -99,11 +90,6 @@ section.s{padding:88px 0}
 .chart li:before{content:"✕";position:absolute;left:0;font-weight:800}
 .chart .us li{color:var(--good);font-weight:600}
 .chart .us li:before{content:"✓"}
-/* which comparison shows: chart by default, ?compare=table, ?compare=both */
-.cmp,.vlabel{display:none}
-[data-cmp=table] .cmp,[data-cmp=both] .cmp{display:table}
-[data-cmp=table] .chart{display:none}
-[data-cmp=both] .vlabel{display:block;margin-top:40px;font-weight:700;color:var(--hi)}
 /* proof */
 .wall{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:40px}
 .texts{display:grid;grid-template-columns:1fr 1.45fr;gap:26px;margin-top:44px;align-items:start}
@@ -195,14 +181,6 @@ footer a{color:var(--muted);display:block;text-decoration:none;padding:3px 0}
   .stick{display:block}
   .hdr .btn{display:none}
   .is-call .hdr .wrap{justify-content:center}
-  [data-cmp=table] .cmp,[data-cmp=both] .cmp,.cmp tbody,.cmp tr,.cmp td,.cmp th{display:block;width:auto!important}
-  .cmp thead{display:none}
-  .cmp tr{border-bottom:1px solid var(--line);padding:20px 0}
-  .cmp th,.cmp td{border:0;padding:5px 0}
-  .cmp tbody th{color:var(--text);font-size:19px;padding-bottom:10px}
-  .cmp td:before{content:attr(data-l);display:block;font-size:13px;font-weight:700;opacity:.75}
-  .cmp .us{border-radius:12px!important;padding:12px 16px;margin-bottom:8px}
-  .cmp .us:before{color:var(--good);opacity:1}
   .chart{grid-template-columns:1fr 1fr;gap:12px}
   .chart .us{grid-column:1/-1}
   .chart>div{padding:20px 16px}
@@ -217,7 +195,7 @@ footer a{color:var(--muted);display:block;text-decoration:none;padding:3px 0}
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','30033682989554706');fbq('track','PageView');
 </script>
-<script>(function(d){var c=(location.search.match(/[?&]compare=(table|both)/)||[])[1];if(c)d.dataset.cmp=c;if(/^\/call\/?$/.test(location.pathname))d.classList.add('is-call');})(document.documentElement);</script>
+<script>(function(d){if(/^\/call\/?$/.test(location.pathname))d.classList.add('is-call');})(document.documentElement);</script>
 </head>
 <body>
 
@@ -239,7 +217,7 @@ fbq('init','30033682989554706');fbq('track','PageView');
 </div></section>
 
 <section class="nums" aria-label="Partner results"><div class="wrap"><div class="g">
-  <div><b>$41K closed</b><span>13 epoxy jobs from under $4K in ads. Albany, OR</span></div>
+  <div><b>$41K closed</b><span>13 epoxy jobs that cost him under $4K. Albany, OR</span></div>
   <div><b>$44K closed</b><span>First month of permanent lighting. Memphis, TN</span></div>
   <div><b>53 in 6 days</b><span>Homeowners asking a coatings company for estimates. Tyler, TX</span></div>
   <div><b>74 in 3 months</b><span>Homeowners asking a concrete company for estimates. Northern Colorado</span></div>
@@ -267,39 +245,30 @@ fbq('init','30033682989554706');fbq('track','PageView');
 
 <section class="s"><div class="wrap">
   <h2>Agencies get paid whether your phone rings or not. We don't.</h2>
-  <p class="vlabel">Version 1: chart</p>
   <div class="chart">
-    <div class="us"><h3>Everpointe</h3><ul>
-      <li>We pay for the ads</li>
-      <li>Every homeowner is yours alone</li>
-      <li>You only pay for results</li>
-      <li>Bad ones get replaced: fake numbers, junk and duplicates</li>
-      <li>One company per trade in your area</li>
-      <li>No long-term contract</li>
-    </ul></div>
     <div class="no"><h3>Usual agency</h3><ul>
       <li>You pay for the ads</li>
       <li>Plus a monthly retainer</li>
       <li>Same bill in a slow month</li>
       <li>Junk calls are your problem</li>
-      <li>Can sign the guy down the street</li>
+      <li>Works with your competitors</li>
     </ul></div>
     <div class="no"><h3>Angi</h3><ul>
-      <li>Sells the same homeowner to several contractors</li>
+      <li>Shared with other contractors</li>
       <li>You pay for shared ones too</li>
       <li>Race to call first</li>
       <li>Race to the lowest price</li>
-      <li>Your competitors are on it too</li>
+      <li>Your competitors are on it</li>
+    </ul></div>
+    <div class="us"><h3>Everpointe</h3><ul>
+      <li>We pay for the ads</li>
+      <li>Exclusive homeowners</li>
+      <li>Only pay for results</li>
+      <li>Bad ones get replaced</li>
+      <li>One company per area</li>
+      <li>No long-term contract</li>
     </ul></div>
   </div>
-  <p class="vlabel">Version 2: table</p>
-  <table class="cmp"><thead><tr><th></th><th class="us">Everpointe</th><th>Usual agency</th><th>Angi</th></tr></thead><tbody>
-    <tr><th>Who pays for the ads</th><td class="us" data-l="Everpointe">We do</td><td data-l="Usual agency">You do, on top of their fee</td><td data-l="Angi">Built into what you pay</td></tr>
-    <tr><th>Who else gets the homeowner</th><td class="us" data-l="Everpointe">Nobody. They're yours</td><td data-l="Usual agency" style="color:var(--muted)">Usually just you</td><td data-l="Angi">Several other contractors</td></tr>
-    <tr><th>A slow month</th><td class="us" data-l="Everpointe">You pay for what you got</td><td data-l="Usual agency">Same retainer</td><td data-l="Angi">You still pay per homeowner, shared or not</td></tr>
-    <tr><th>Who else they work with near you</th><td class="us" data-l="Everpointe">No one in your trade</td><td data-l="Usual agency">Anyone who signs</td><td data-l="Angi">Every contractor on the app</td></tr>
-    <tr><th>Fake numbers and junk</th><td class="us" data-l="Everpointe">We replace them</td><td data-l="Usual agency">Your problem</td><td data-l="Angi">You have to ask for a credit</td></tr>
-  </tbody></table>
 </div></section>
 
 <section class="s" id="results" style="padding-top:0"><div class="wrap">
