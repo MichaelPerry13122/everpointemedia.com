@@ -5,16 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>You're Booked | Everpointe Media</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0a0e1a">
+<meta name="theme-color" content="#0b0a08">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* ---- looks: 12-21 comparison. Default = blue. Preview others with ?look=gold | orange | green ---- */
-:root{--bg:#07090f;--bg2:#0e131f;--card:#111827;--line:#222b3f;--text:#f2f5fb;--muted:#9aa5bc;--accent:#4b7bff;--accent2:#8db4ff;--btn:#3f6fe8;--btnh:#3260d8;--btnt:#fff;--hi:#f5c451;--good:#3ddc84;
- --paper:#f4f6fa;--ink:#0d1424;--ink2:#4c5872;--pcard:#fff;--pline:#dfe4ee;--pacc:#2f5fdc;--r:16px}
-[data-look=gold]{--bg:#0a0a0a;--bg2:#121212;--card:#171717;--line:#2c2c2c;--text:#fff;--muted:#a8a8a8;--accent:#f5c945;--accent2:#f5c945;--btn:#f5c945;--btnh:#ffd95e;--btnt:#0a0a0a;--hi:#f5c945;--paper:#f7f5ef;--ink:#121212;--ink2:#57534a;--pcard:#fff;--pline:#e6e1d3;--pacc:#8a6500}
-[data-look=orange]{--bg:#14161a;--bg2:#1b1e24;--card:#20242b;--line:#333942;--text:#fbfaf8;--muted:#a9aeb8;--accent:#ff6a1a;--accent2:#ff9a5c;--btn:#ff6a1a;--btnh:#ff7e38;--btnt:#14161a;--hi:#ff9a5c;--paper:#f6f3ee;--ink:#181a1f;--ink2:#5a5a5c;--pcard:#fff;--pline:#e5dfd5;--pacc:#c2470a}
-[data-look=green]{--bg:#0c2a2c;--bg2:#103437;--card:#143d40;--line:#23585b;--text:#f3faf7;--muted:#a3c0bb;--accent:#4fd18a;--accent2:#7fe0ab;--btn:#4fd18a;--btnh:#66dd9b;--btnt:#06201c;--hi:#7fe0ab;--good:#7fe0ab;--paper:#f3f7f4;--ink:#0c2426;--ink2:#48605e;--pcard:#fff;--pline:#d8e3dd;--pacc:#15764a}
+/* ---- 12-21: warm gold on black (Michael's pick). --sheen = the metallic gradient, for buttons + big accents only ---- */
+:root{--bg:#0b0a08;--bg2:#13110d;--card:#1a1712;--line:#322c21;--text:#fffdf8;--muted:#aea799;--accent:#e2b04a;--accent2:#ecc673;--btn:#dfa93f;--btnh:#ecbe5e;--btnt:#1a1204;--hi:#e8bb5c;--good:#3ddc84;--bad:#ff7070;
+ --sheen:linear-gradient(135deg,#f8e2a0 0%,#e6b650 32%,#c98f2b 62%,#efcb78 100%);
+ --paper:#f8f5ee;--ink:#15120c;--ink2:#5a5346;--pcard:#fff;--pline:#e7e0d0;--pacc:#8f6414;--r:16px}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--text);font:400 17px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-weight:800;line-height:1.06;letter-spacing:-.015em;word-spacing:.05em;text-wrap:balance}
@@ -22,7 +20,7 @@ h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-weight:800;line-height:1.06;l
 .brand{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:16px;height:64px}
 .brand img{width:34px;height:34px;border-radius:8px;background:#fff;object-fit:contain}
 .w{max-width:760px;margin:0 auto;padding:0 20px}
-.top{padding:48px 0 64px;text-align:center}
+.top{padding:48px 0 64px;text-align:center;background:radial-gradient(640px 380px at 50% 12%,rgba(226,176,74,.13),transparent 72%)}
 .top h1{font-size:clamp(33px,5.6vw,52px)}
 .top p.l{color:var(--muted);font-size:18px;max-width:520px;margin:14px auto 0}
 .main{max-width:440px;margin:32px auto 0;text-align:left}
@@ -50,9 +48,12 @@ h2{font-size:clamp(28px,4.2vw,40px)}
 .move{margin-top:26px;font-weight:600}
 footer{border-top:1px solid var(--line);padding:28px 16px;font-size:14px;color:var(--muted);text-align:center}
 footer a{color:var(--muted)}
+/* warm sheen */
+.btn,.vid .play,.vid .snd,.play{background:var(--sheen);box-shadow:0 8px 28px -10px rgba(226,176,74,.55),inset 0 1px 0 rgba(255,255,255,.45)}
+.btn:hover{background:var(--sheen);filter:brightness(1.07)}
+.btn-ghost,.btn-ghost:hover{background:transparent;box-shadow:none;filter:none}
 @media(max-width:600px){.top{padding:32px 0 52px}.two{gap:14px}.two figcaption b{font-size:16px}.two .play{width:54px;height:54px}}
 </style>
-<script>(function(d){var l=(location.search.match(/[?&]look=(gold|orange|green)/)||[])[1];if(l)d.dataset.look=l;})(document.documentElement);</script>
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','30033682989554706');fbq('track','PageView');
