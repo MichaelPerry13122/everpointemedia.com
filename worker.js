@@ -16,7 +16,7 @@ const LABELS = {
   monthly_revenue: 'Monthly revenue', ppl_fit: 'Pay-per-result fit',
   business_name: 'Business', city_state: 'City, State', niche: 'Niche',
 };
-// homepage "trade" answer -> GHL Niche option (the Hub and setters filter on Niche)
+// homepage "trade" answer -> GHL Niche option (GenBase and setters filter on Niche)
 const TRADE_NICHE = {
   'Epoxy & floor coatings': 'Epoxy', 'Concrete & patios': 'Concrete', 'Artificial turf': 'Artificial Grass', 'Patio covers': 'Patio Covers', 'Something else': 'Other',
 };
