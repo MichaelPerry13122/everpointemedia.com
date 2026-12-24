@@ -72,7 +72,7 @@ const CSS = `<style>
 #dmv.playing button{background:transparent}#dmv.playing button span{display:none}
 #dmv button span{font:800 19px/1 Archivo,Inter,sans-serif;color:#1a1204;background:#dfa93f;padding:20px 30px;border-radius:999px;box-shadow:0 8px 40px rgba(0,0,0,.5)}
 #dmv button:focus-visible{outline:3px solid #ecc673;outline-offset:3px}
-#dmv .bar{width:min(1000px,100%);height:4px;background:#322c21;border-radius:9px;margin-top:16px;overflow:hidden}#dmv .bar i{display:block;height:100%;width:0;background:#dfa93f}
+#dmv .bar{width:min(1000px,100%);height:6px;background:#322c21;border-radius:9px;margin-top:16px;overflow:hidden}#dmv .bar i{display:block;height:100%;width:0;background:#dfa93f;transition:width .3s linear}
 #dmv p{margin:12px 0 0;color:#aea799;font-size:15px;text-align:center}
 @media(prefers-reduced-motion:reduce){#dmv{transition:none}}
 </style>`;
@@ -91,7 +91,7 @@ function out(){o.classList.add('bye');window.scrollTo(0,0);setTimeout(function()
 b.onclick=function(){if(v.paused){var p=v.play();if(p)p.catch(function(){});}else v.pause();};
 v.onplay=function(){o.classList.add('playing');ev('play');};
 v.onpause=function(){if(!v.ended)o.classList.remove('playing');};
-v.ontimeupdate=function(){if(v.seeking)return;far=Math.max(far,v.currentTime);var d=v.duration||0;if(!d)return;bar.style.width=(v.currentTime/d*100)+'%';var s=Math.max(0,Math.ceil(d-v.currentTime));t.textContent=Math.floor(s/60)+':'+('0'+s%60).slice(-2)+' left';if(v.currentTime>d/2)ev('half');};
+v.ontimeupdate=function(){if(v.seeking)return;far=Math.max(far,v.currentTime);var d=v.duration||0;if(!d)return;bar.style.width=((1-Math.pow(1-Math.min(1,v.currentTime/d),2.4))*100)+'%';t.textContent='Michael, Everpointe Media';/* fast at first, slows down, full exactly at the end; no countdown, it would not match the bar */if(v.currentTime>d/2)ev('half');};
 v.onseeking=function(){if(v.currentTime>far+1)v.currentTime=far;};
 v.onratechange=function(){if(v.playbackRate!==1)v.playbackRate=1;};
 v.oncontextmenu=b.oncontextmenu=function(e){e.preventDefault();};
