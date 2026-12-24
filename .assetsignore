@@ -6,3 +6,5 @@ dmvideo.js
 wrangler.jsonc
 *.md
 .DS_Store
+.wrangler
+.wrangler/**
