@@ -2,6 +2,7 @@
 .git/**
 .assetsignore
 worker.js
+dmvideo.js
 wrangler.jsonc
 *.md
 .DS_Store

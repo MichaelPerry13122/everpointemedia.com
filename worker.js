@@ -1,6 +1,7 @@
-// Runs only for /assets/*.mp4 and /api/* (see run_worker_first in wrangler.jsonc).
+// Runs for /assets/*.mp4, /api/* and any address with no file behind it (see run_worker_first in wrangler.jsonc).
 // /api/lead: the in-page surveys on /ppl and the homepage post here; we upsert the contact into GHL (Everpointe Media sub-account).
 // Static assets ignore Range requests, and iPhone Safari won't play video without 206 responses.
+import { dmVideo } from './dmvideo.js';
 const GHL = 'https://services.leadconnectorhq.com';
 const LOC = 'iR5Vtp0kMTBD8iOhv401';
 // survey key -> GHL custom field id (existing "Agency Quiz" fields, so the values match the radio options)
@@ -52,13 +53,14 @@ async function lead(req, env) {
   const id = up.contact?.id;
   if (!id) throw new Error('no contact id: ' + JSON.stringify(up).slice(0, 200));
   const lines = Object.keys(LABELS).filter((k) => d[k]).map((k) => `${LABELS[k]}: ${clean(d[k])}`);
+  const video = /^[a-z0-9-]{2,61}$/.test(d.video || '') ? d.video : '';   // came from a personal video page
   const src = ['utm_source', 'utm_campaign', 'utm_content', 'fbclid'].filter((k) => d[k]).map((k) => `${k}=${clean(d[k])}`).join(' ');
   await ghl(env, `/contacts/${id}/notes`, { body:
     `/${page} survey → PPL (pay per result)\n${lines.join('\n')}` +
     `\nSMS consent: ${d.sms_consent ? 'yes' : 'no'} at ${new Date().toISOString()} from ${req.headers.get('CF-Connecting-IP') || '?'}` +
-    (src ? `\nSource: ${src}` : '') });
+    (video ? `\nCame from outreach video: /${video}` : '') + (src ? `\nSource: ${src}` : '') });
   // tag last: "agency-survey" is the Survey Lead workflow trigger
-  await ghl(env, `/contacts/${id}/tags`, { tags: [page + '-funnel', 'arm-' + page, 'path-' + path, 'agency-survey'] });
+  await ghl(env, `/contacts/${id}/tags`, { tags: [page + '-funnel', 'arm-' + page, 'path-' + path, ...(video ? ['dm-video'] : []), 'agency-survey'] });
   return json({ ok: true, path });
 }
 
@@ -68,6 +70,8 @@ export default {
       try { return await lead(req, env); }
       catch (e) { console.error(e.stack || String(e)); return json({ error: 'server' }, 502); }
     }
+    const dv = await dmVideo(req, env);   // /<slug> personal video pages, /dmv/*, /api/dmv
+    if (dv) return dv;
     const asset = await env.ASSETS.fetch(new Request(req.url));
     if (asset.status !== 200) return asset;
     const buf = await asset.arrayBuffer();

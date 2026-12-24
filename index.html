@@ -384,6 +384,7 @@ fbq('init','30033682989554706');fbq('track','PageView');
   var DQ = {'Not right now, just looking':1, "No, I'm not ready to spend on marketing":1}; // booked-out owners still go through: they may want us to run it or hire another crew
   var PAGE = /^\/call\/?$/.test(location.pathname) ? 'call' : 'home'; // /call = the one landing page (ads + IG + organic), 12-19
   var data = {page: PAGE}, i = 0, hist = [];
+  if (document.getElementById('dmv')) data.video = location.pathname.replace(/\//g,''); // personal outreach video page
   var qz = document.getElementById('qz'), box = document.getElementById('qzStep'), bar = document.getElementById('qzBar');
   var u = new URLSearchParams(location.search);
   ['utm_source','utm_campaign','utm_content','fbclid'].forEach(function(k){ if(u.get(k)) data[k]=u.get(k); });
