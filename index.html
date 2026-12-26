@@ -46,7 +46,9 @@ h2{font-size:clamp(30px,4.6vw,48px)}
 /* hero */
 .hero{padding:60px 0 68px}
 .hero .wrap{display:grid;grid-template-columns:1.18fr .82fr;gap:60px;align-items:center}
-.callout{display:block;font-weight:700;font-size:16px;color:var(--hi)}
+.callout{display:block;font-weight:700;font-size:16px;color:var(--text);opacity:.85}
+.hero h1 .hl{color:var(--hi)}
+.hero h1 .ul{text-decoration:underline;text-decoration-color:var(--hi);text-decoration-thickness:.09em;text-underline-offset:.12em;text-decoration-skip-ink:none}
 .hero h1{font-size:clamp(30px,4vw,48px);margin:16px 0 20px}
 .hero .sub{font-size:19px;color:var(--text);opacity:.82;max-width:540px}
 .cta{margin-top:30px}
@@ -211,7 +213,7 @@ fbq('init','30033682989554706');fbq('track','PageView');
 <section class="hero"><div class="wrap">
   <div>
     <span class="callout">Epoxy, concrete, turf and patio cover company owners:</span>
-    <h1>We run and pay for your ads. You only pay for the result you want: homeowners asking you for an estimate.</h1>
+    <h1>We run and pay for your ads. You <span class="ul">only pay</span> for the result you want: <span class="hl">homeowners asking you for an estimate.</span></h1>
     <p class="sub">They're exclusive to you, and bad ones get replaced. No retainer, no contract.</p>
     <div class="cta"><button class="btn" data-open>Check if my area's open <span aria-hidden="true">→</span></button>
       <p class="micro">60‑second check, then a 20‑minute call with Mike.</p>
